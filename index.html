@@ -498,6 +498,7 @@ dialog.modal textarea{min-height:84px}
 .q-ci{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--surface)}
 .q-ci.done{border-style:solid;border-color:#2b8a3e}.q-ci p{margin:0;font-size:13.5px;line-height:1.55}.q-ci>.btn{align-self:flex-start}
 .q-ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.q-ans .btn{justify-content:flex-start;text-align:left}.q-ans .btn.bad{opacity:.45;text-decoration:line-through}
+.q-stay{display:flex;align-items:center;gap:10px}.q-stay .q-bar{flex:1;background:var(--line)}
 .q-maptop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .q-chmap .q-map{height:230px}
 .q-pin.shop{width:22px;height:22px;background:#fff;border-color:#495057;font-size:12px}
@@ -1807,23 +1808,43 @@ function qCheckinBox(c){
   const can=qChOpen(c)||qInRun(c.id),st=QCI[c.id]||{};
   const demo=isAdmin()?`<p class="hint">발표 시연용 · <button type="button" class="link-btn" data-qcidemo="${c.id}"><b>관리자 본인 계정으로 체크인 바로 하기</b></button> (거리 · 퀴즈 없이, 관리 기록에 남아요)</p>`:'';
   if(!can)return `<div class="q-ci"><b>📍 랜드마크 체크인</b><p>이 장이 열리면(또는 이 장이 들어간 여행 코스를 시작하면) 체크인할 수 있어요.</p>${demo}</div>`;
-  const r=L?L.radius_m:500;
-  let body;
-  if(st.state==='quiz'&&L)body=`<p>도착 확인! <span class="num">${st.dist}m</span> 거리예요. 수첩 퀴즈를 맞히면 체크인돼요.</p><p class="q-quiz"><b>Q. ${esc(L.quiz)}</b></p><div class="q-ans">${L.choices.map((x,i)=>`<button type="button" class="btn" data-qans="${c.id}|${i}">${i+1}. ${esc(x)}</button>`).join('')}</div><small class="hint">힌트는 위 이야기 속에 있어요. 하루 3번까지 틀릴 수 있어요.</small>`;
-  else if(st.state==='far')body=`<p>아직 랜드마크에서 <b class="num">${st.dist>=1000?(st.dist/1000).toFixed(1)+'km':st.dist+'m'}</b> 떨어져 있어요. <span class="num">${r}m</span> 안으로 가서 다시 눌러 주세요.</p><button type="button" class="btn primary" data-qci="${c.id}">📍 다시 위치 확인</button>`;
-  else body=`<p>${esc(c.lm)}에 가서 버튼을 누르면 휴대폰 위치로 도착을 확인해요(<span class="num">${r}m</span> 안). 수첩 퀴즈를 맞히면 <b>+10점</b>, 수첩 다음 쪽${L&&L.perk?`, 근처 제휴 식당 <b>${esc(L.perk)}</b> 쿠폰(3일)`:''}을 받아요.</p><button type="button" class="btn primary" data-qci="${c.id}" ${st.state==='locating'?'disabled':''}>${st.state==='locating'?'위치 확인 중…':'📍 여기 도착했어요'}</button>`;
+  const r=L?L.radius_m:500,mm=x=>Math.floor(x/60);let body;
+  const fmt=x=>x>=1000?(x/1000).toFixed(1)+'km':x+'m';
+  if(QSTAY.ch&&QSTAY.ch!==c.id)body=`<p>지금 <b>${esc(qc(QSTAY.ch).lm)}</b>에서 머무르는 중이에요. 한 번에 한 곳만 잴 수 있어요.</p><a class="btn" href="#quest-${QSTAY.ch}">그 장으로 가기</a>`;
+  else if(st.state==='staying')body=`<p>✓ 도착했어요 (<span class="num">${st.dist}m</span>). <b>30분</b> 동안 반경 <span class="num">${r}m</span> 안에 머무르면 자동으로 체크인돼요.</p>
+     <div class="q-stay"><div class="q-bar"><span id="qstay-bar" style="width:${Math.min(100,st.elapsed/st.need*100)}%"></span></div><b class="num" id="qstay-time">${mm(st.elapsed)}분 / 30분</b></div>
+     <small class="hint">이 화면을 켜 둔 채로 있어 주세요(1분마다 위치를 확인해요). 반경 밖으로 나가거나 위치가 10분 넘게 끊기면 처음부터 다시 재요. 근처 카페나 식당에 앉아 있어도 돼요.</small>
+     <button type="button" class="btn" data-qstop-stay>그만두기</button>`;
+  else if(st.state==='out')body=`<p>랜드마크에서 <b class="num">${fmt(st.dist)}</b> 떨어져 있어요. 반경 <span class="num">${r}m</span> 안으로 들어오면 자동으로 시간을 재기 시작해요.</p><small class="hint">위치를 계속 확인하는 중이에요.</small><button type="button" class="btn" data-qstop-stay>그만두기</button>`;
+  else body=`<p>${esc(c.lm)}에 가서 <b>반경 ${r}m 안에 30분 머무르면</b> 체크인돼요. 체크인하면 <b>+10점</b>, 수첩 다음 쪽${L&&L.perk?`, 근처 제휴 식당 <b>${esc(L.perk)}</b> 쿠폰(3일)`:''}을 받아요.</p><button type="button" class="btn primary" data-qci="${c.id}" ${st.state==='locating'?'disabled':''}>${st.state==='locating'?'위치 확인 중…':'📍 도착했어요 · 머무르기 시작'}</button>`;
   return `<div class="q-ci"><b>📍 랜드마크 체크인</b>${body}${demo}</div>`}
+/* 0.0.20 30분 머무르기: 위치를 계속 받아 1분마다 서버로 보냄. 시간은 서버 시계로 잼 */
+const QSTAY={ch:null,watch:null,timer:null,tick:null,pos:null,wake:null,busy:false};
 function qLocate(ch){const L=QLMK&&QLMK[ch];if(!L){toast('랜드마크 정보를 불러오지 못했어요');return}
   if(!navigator.geolocation){toast('이 브라우저는 위치를 알려 주지 않아요');return}
-  QCI[ch]={state:'locating'};render();
-  navigator.geolocation.getCurrentPosition(p=>{const me={lat:p.coords.latitude,lng:p.coords.longitude},dist=Math.round(qDist(me,L));
-      QCI[ch]={state:dist<=L.radius_m?'quiz':'far',dist,...me};render()},
-    e=>{delete QCI[ch];render();toast(e.code===1?'위치 권한을 허용해야 체크인할 수 있어요 (주소창 왼쪽 아이콘 → 위치 허용)':'위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요')},
-    {enableHighAccuracy:true,timeout:12000,maximumAge:0})}
+  qStayStop(true);QSTAY.ch=ch;QCI[ch]={state:'locating'};render();
+  QSTAY.watch=navigator.geolocation.watchPosition(p=>{const first=!QSTAY.pos;QSTAY.pos={lat:p.coords.latitude,lng:p.coords.longitude};if(first)qStayPing()},
+    e=>{if(QSTAY.pos&&e.code!==1)return;const c=QSTAY.ch;qStayStop();if(c)delete QCI[c];render();toast(e.code===1?'위치 권한을 허용해야 체크인할 수 있어요 (주소창 왼쪽 아이콘 → 위치 허용)':'위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요')},
+    {enableHighAccuracy:true,timeout:20000,maximumAge:15000});
+  QSTAY.timer=setInterval(qStayPing,60000);
+  QSTAY.tick=setInterval(()=>{const st=QCI[QSTAY.ch];if(!st||st.state!=='staying')return;const el=Math.min(st.need,st.elapsed+Math.floor((Date.now()-st.at)/1000));
+    const b=$('#qstay-bar'),t=$('#qstay-time');if(b)b.style.width=Math.min(100,el/st.need*100)+'%';if(t)t.textContent=`${Math.floor(el/60)}분 / ${Math.round(st.need/60)}분`},1000);
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>QSTAY.wake=w).catch(()=>{})}catch(e){}}
+function qStayStop(silent){if(QSTAY.watch!=null)navigator.geolocation.clearWatch(QSTAY.watch);clearInterval(QSTAY.timer);clearInterval(QSTAY.tick);
+  try{if(QSTAY.wake)QSTAY.wake.release()}catch(e){}Object.assign(QSTAY,{ch:null,watch:null,timer:null,tick:null,pos:null,wake:null,busy:false})}
+async function qStayPing(){const ch=QSTAY.ch,p=QSTAY.pos;if(!ch||!p||QSTAY.busy)return;QSTAY.busy=true;
+  try{const r=await rpc('quest_checkin_ping',{p_chapter:ch,p_lat:p.lat,p_lng:p.lng});QSTAY.busy=false;if(QSTAY.ch!==ch)return;
+    if(r.state==='done'){qStayStop();delete QCI[ch];Q.d=r.state_data;TIER_OF[nick()]=Q.d.tier;applyCursor();render();showCheckin(r,qc(ch));return}
+    const prev=QCI[ch]||{};QCI[ch]={state:r.state,dist:r.dist,elapsed:r.elapsed||0,need:r.need||1800,at:Date.now()};
+    if(prev.state==='staying'&&r.state==='staying'&&r.elapsed<prev.elapsed)toast('위치가 10분 넘게 끊겨서 처음부터 다시 재요');
+    if(prev.state==='staying'&&r.state==='out')toast('반경 밖으로 나가서 시간이 처음으로 돌아갔어요');
+    if(prev.state!==r.state||location.hash==='#quest-'+ch&&!$('#qstay-bar'))render()}
+  catch(err){QSTAY.busy=false;qStayStop();delete QCI[ch];render();toast(koErr(err.message))}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&QSTAY.ch){qStayPing();try{if(navigator.wakeLock&&!QSTAY.wake)navigator.wakeLock.request('screen').then(w=>QSTAY.wake=w).catch(()=>{})}catch(e){}}});
 function showCheckin(r,c){let d=$('#reward-dlg');
   if(!d){d=document.createElement('dialog');d.id='reward-dlg';d.className='modal reward';document.body.appendChild(d)}
   const cp=r.coupon&&r.coupon.code?r.coupon:null;
-  d.innerHTML=`<div class="rw"><p class="q-kicker" style="color:var(--accent)">📍 체크인 완료 · +10점</p><h2>${esc(c.lm)}</h2>
+  d.innerHTML=`<div class="rw"><p class="q-kicker" style="color:var(--accent)">📍 30분 머무르기 완료 · 체크인 +10점</p><h2>${esc(c.lm)}</h2>
    <p>${qNextPage(c)}</p>
    ${cp?couponCard(Object.assign({status:'issued',source:c.id+':checkin'},cp)):r.coupon&&r.coupon.young?'<p class="hint">체크인 쿠폰은 가입 14일이 지난 회원부터 받을 수 있어요.</p>':''}
    <div class="rw-btns">${cp?'<a class="btn" href="#me" data-qclose>쿠폰함 보기</a>':''}<button type="button" class="btn primary" data-qclose>닫기</button></div></div>`;
@@ -1922,6 +1943,7 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.qtag!=null){const [g,v]=d.qtag.split('|');if(g==='취향'){const a=Q.tags[g]||[];Q.tags[g]=a.includes(v)?a.filter(x=>x!==v):a.length>=3?(toast('취향은 3개까지 고를 수 있어요'),a):[...a,v]}else Q.tags[g]=Q.tags[g]===v?null:v;render();return}
   if(d.qci){qLocate(d.qci);return}
+  if(d.qstopStay!=null){const c=QSTAY.ch;qStayStop();if(c)delete QCI[c];render();toast('머무르기를 그만뒀어요');return}
   if(d.qans){if(Q.busy)return;const [ch,i]=d.qans.split('|'),st=QCI[ch];if(!st)return;Q.busy=true;t.disabled=true;
     rpc('quest_checkin',{p_chapter:ch,p_lat:st.lat,p_lng:st.lng,p_answer:+i}).then(r=>{Q.busy=false;
       if(!r.ok){t.disabled=false;t.classList.add('bad');toast(r.left>0?`아쉽게도 틀렸어요. 오늘 ${r.left}번 더 도전할 수 있어요`:'오늘은 더 도전할 수 없어요. 내일 다시 와 주세요');if(r.left<=0){delete QCI[ch];render()}return}
