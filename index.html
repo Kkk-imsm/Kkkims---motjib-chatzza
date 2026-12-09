@@ -494,6 +494,47 @@ dialog.modal textarea{min-height:84px}
 .q-mebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
 .snav-q{color:var(--accent)!important;font-weight:800}
 @media (max-width:860px){.q-hero{grid-template-columns:1fr}.q-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.q-courses{grid-template-columns:1fr}.q-tg{grid-template-columns:1fr;gap:6px}.q-hero h1{font-size:25px}}
+
+/* 0.0.13 왼쪽 게시판 메뉴만 따로 스크롤 */
+aside.side{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}
+aside.side .menu{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+aside.side .menu::-webkit-scrollbar{width:6px}aside.side .menu::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+/* 0.0.13 보상 */
+.q-title{font-size:11.5px;color:#1d3557;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .q-title{color:#9cc0f0}}
+.q-claim{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff;border:1px dashed #c9a24a}
+.q-claim b{color:#8a5a00}
+.btn.gold{background:#f2b632;border-color:#f2b632;color:#2a2117}
+dialog.reward{width:min(420px,calc(100vw - 32px))}
+.rw{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 22px 22px;text-align:center}
+.rw h2{margin:0;font-size:20px}.rw p{margin:0;color:var(--ink-soft);font-size:13.5px}
+.rw-stamps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rw-stamps .q-stamp{font-size:17px;padding:4px 12px;animation:stampin .5s cubic-bezier(.2,1.6,.4,1) both}
+.rw-stamps .q-stamp:nth-child(2){animation-delay:.15s}.rw-stamps .q-stamp:nth-child(3){animation-delay:.3s}
+@keyframes stampin{from{transform:scale(2.2) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-4deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){.rw-stamps .q-stamp{animation:none}}
+.rw-kind{font-size:11px;color:var(--ink-soft);display:block;margin-bottom:2px}
+.coupon{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#ff5a3c,#ff8a3c);color:#fff;text-align:left;position:relative}
+.coupon small{opacity:.85;font-size:12px}.coupon b{font-size:18px}
+.coupon .code{font-family:var(--f-num);font-size:17px;letter-spacing:.08em;background:rgba(255,255,255,.18);border-radius:6px;padding:4px 8px;justify-self:start}
+.coupon.off{background:var(--chip);color:var(--ink-soft)}
+.rw-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.coupons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q-rewards{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:860px){.coupons{grid-template-columns:1fr}}
+
+/* 0.0.14 상차림 등급별 마우스 커서 (가리키는 점 = 화살표 끝 1,1) */
+html[data-cur="0"] body,html[data-cur="0"] a,html[data-cur="0"] button,html[data-cur="0"] label,html[data-cur="0"] select,html[data-cur="0"] summary,html[data-cur="0"] [role=button]{cursor:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><path d=%22M15 21 Q23.5 13 31 21 Z%22 fill=%22%23ffffff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 21 H31.5 Q31 29 23 29.5 Q15 29 14.5 21 Z%22 fill=%22%23c9a27a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2220%22 cy=%2218.6%22 r=%22.8%22 fill=%22%23e8e0d0%22/><circle cx=%2224%22 cy=%2217.2%22 r=%22.8%22 fill=%22%23e8e0d0%22/><circle cx=%2227%22 cy=%2218.9%22 r=%22.8%22 fill=%22%23e8e0d0%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>") 1 1,auto}
+html[data-cur="1"] body,html[data-cur="1"] a,html[data-cur="1"] button,html[data-cur="1"] label,html[data-cur="1"] select,html[data-cur="1"] summary,html[data-cur="1"] [role=button]{cursor:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><ellipse cx=%2223%22 cy=%2225%22 rx=%228.6%22 ry=%225%22 fill=%22%23f5f1ea%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><ellipse cx=%2220.5%22 cy=%2224%22 rx=%223.4%22 ry=%222%22 fill=%22%23d2452a%22/><ellipse cx=%2225.8%22 cy=%2224.6%22 rx=%223%22 ry=%221.8%22 fill=%22%235aa13a%22/><path d=%22M17 15 L29 22%22 stroke=%22%238a5a2b%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/><path d=%22M18.5 13.6 L30 20.6%22 stroke=%22%238a5a2b%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>") 1 1,auto}
+html[data-cur="2"] body,html[data-cur="2"] a,html[data-cur="2"] button,html[data-cur="2"] label,html[data-cur="2"] select,html[data-cur="2"] summary,html[data-cur="2"] [role=button]{cursor:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2213.5%22 y=%2222%22 width=%2218%22 height=%227%22 rx=%221.6%22 fill=%22%23a0673a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M15.5 22 Q18.7 16.6 22 22 Z%22 fill=%22%23fff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M23 22 H30 Q29.6 17.4 26.5 17.4 Q23.4 17.4 23 22 Z%22 fill=%22%23e8623c%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><rect x=%2217%22 y=%2224.4%22 width=%2211%22 height=%221.2%22 rx=%22.6%22 fill=%22%237a4a24%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>") 1 1,auto}
+html[data-cur="3"] body,html[data-cur="3"] a,html[data-cur="3"] button,html[data-cur="3"] label,html[data-cur="3"] select,html[data-cur="3"] summary,html[data-cur="3"] [role=button]{cursor:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2212.5%22 y=%2221%22 width=%2219%22 height=%224%22 rx=%221.2%22 fill=%22%23b3261e%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 25 V30 M29.5 25 V30%22 stroke=%22%237a1712%22 stroke-width=%222%22 stroke-linecap=%22round%22/><circle cx=%2216.8%22 cy=%2219.4%22 r=%222.6%22 fill=%22%23f2b632%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2218.6%22 r=%223%22 fill=%22%23fff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2227.4%22 cy=%2219.4%22 r=%222.6%22 fill=%22%235aa13a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2218.6%22 r=%221.2%22 fill=%22%23ff8aa8%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>") 1 1,auto}
+html[data-cur="4"] body,html[data-cur="4"] a,html[data-cur="4"] button,html[data-cur="4"] label,html[data-cur="4"] select,html[data-cur="4"] summary,html[data-cur="4"] [role=button]{cursor:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2212.5%22 y=%2224%22 width=%2219%22 height=%224.6%22 rx=%221.4%22 fill=%22%23d4a017%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 22.5 L15.5 14.5 L19 18.5 L22 12.5 L25 18.5 L28.5 14.5 L29.5 22.5 Z%22 fill=%22%23f7c948%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2212.2%22 r=%221.3%22 fill=%22%23e63946%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2215.4%22 cy=%2214.3%22 r=%221%22 fill=%22%23e63946%22/><circle cx=%2228.6%22 cy=%2214.3%22 r=%221%22 fill=%22%23e63946%22/><rect x=%2215%22 y=%2220%22 width=%2214%22 height=%221.6%22 fill=%22%23e0a800%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>") 1 1,auto}
+html[data-cur] input[type=text],html[data-cur] input[type=email],html[data-cur] input[type=password],html[data-cur] input[type=search],html[data-cur] input[type=number],html[data-cur] input:not([type]),html[data-cur] textarea{cursor:text}
+.cur-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.cur-card{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12px;text-align:center}
+.cur-card img{width:48px;height:48px;background:#fff;border-radius:8px;padding:4px}
+.cur-card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cur-card.lock{opacity:.45}.cur-card.lock img{filter:grayscale(1)}
 </style>
 
 <div class="proto" id="mode-text">CIRCLE 커뮤니티 프로토타입</div>
@@ -679,7 +720,7 @@ const QUEST={
    story:'"은행 앞을 지나면 늘 빵 굽는 냄새가 났네. 월급날이면 단팥빵 한 봉지를 사서 등대로 돌아갔지. 그 봉지가 얼마나 따뜻했는지."',hint:'은행 앞 빵 굽는 냄새를 따라가 보게'},
   {id:'gs-4',act:1,seq:4,title:'새벽 다섯 시의 국',lm:'동국사',reward:{title:'원도심 새내기'},
    story:'"새벽 배를 기다리며 절 아랫동네 국밥집 문 열기를 기다렸네. 혼자 앉아 먹어도 하나도 쓸쓸하지 않은 집이었지."',hint:'절 아랫동네는 새벽부터 국을 끓였지'},
-  {id:'gs-5',act:1,seq:5,title:'찢어진 지도',lm:'신흥동 일본식 가옥',reward:{frame:'원도심 테두리',coupon:true},
+  {id:'gs-5',act:1,seq:5,title:'찢어진 지도',lm:'신흥동 일본식 가옥',reward:{frame:'원도심 테두리',coupon:true,perk:'음료 1잔 무료'},
    story:'"1막의 쪽들을 이어 보면 원도심 지도가 된다네. 자네가 다녀간 집들로 이 지도를 다시 그려 주게."',hint:'1막의 가게들을 지도에 이어 보게'},
   {id:'gs-6',act:2,seq:1,title:'호수에 비친 저녁',lm:'은파호수공원 물빛다리',reward:{stamp:'호수'},coming:true,
    story:'"젊을 적 쉬는 날이면 호수를 한 바퀴 걷고 다리 건너 저녁을 먹었네."',hint:'다리 건너 저녁을 먹었네'},
@@ -689,7 +730,7 @@ const QUEST={
    story:'"기차가 지나가면 다들 빨래를 걷었지. 그 철길 옆 군것질이 그렇게 맛있었네."',hint:'철길 옆 군것질'},
   {id:'gs-9',act:2,seq:4,title:'새 동네의 식탁',lm:'군산 3 · 1운동 100주년 기념관',reward:{title:'동네 안내자'},coming:true,
    story:'"언덕 너머 새 동네가 생기면서 가족들이 둘러앉는 식당이 늘었네."',hint:'언덕 너머 새 동네엔 가족 밥상'},
-  {id:'gs-10',act:2,seq:5,title:'다섯 동네 한 상',lm:'초원사진관',reward:{frame:'은빛 도장판',coupon:true},coming:true,
+  {id:'gs-10',act:2,seq:5,title:'다섯 동네 한 상',lm:'초원사진관',reward:{frame:'은빛 도장판',coupon:true,perk:'3,000원 할인'},coming:true,
    story:'"사진 한 장에 다섯 동네를 담아 보게."',hint:'다섯 동네의 밥상'},
   {id:'gs-11',act:3,seq:1,title:'항구의 새벽',lm:'해망굴 · 옛 항구 거리',reward:{stamp:'항구'},coming:true,
    story:'"굴을 지나면 새벽 경매가 한창이었네. 경매가 끝나면 시장 식당에서 아침을 먹었지."',hint:'굴을 지나면 새벽 경매, 그다음은 아침상'},
@@ -699,7 +740,7 @@ const QUEST={
    story:'"섬에 들면 칼국수부터 먹었네. 바지락이 국물 반이었지."',hint:'섬에 들면 칼국수부터'},
   {id:'gs-14',act:3,seq:4,title:'두 번째 섬',lm:'선유도 망주봉 · 장자도 대장봉',reward:{stamp:'섬 2'},coming:true,
    story:'"아무도 적지 않은 섬 밥집이 있었네. 자네가 처음으로 적어 주게."',hint:'아무도 안 적은 섬 밥집'},
-  {id:'gs-15',act:3,seq:5,title:'섬에서 섬으로',lm:'고군산대교',reward:{title:'바다 한 상',coupon:true},coming:true,
+  {id:'gs-15',act:3,seq:5,title:'섬에서 섬으로',lm:'고군산대교',reward:{title:'바다 한 상',coupon:true,perk:'10,000원 할인'},coming:true,
    story:'"다리가 놓여 하루에 두 섬을 건널 수 있게 됐다지."',hint:'하루에 두 섬을 건너게'},
   {id:'gs-16',act:4,seq:1,title:'들판의 장날',lm:'구 임피역',reward:{stamp:'들판'},coming:true,
    story:'"기차역 앞 장날이면 국수 한 그릇에 막걸리 한 잔이었네."',hint:'기차역 앞 장날 국수'},
@@ -709,7 +750,7 @@ const QUEST={
    story:'"철새처럼 같은 곳에 돌아오는 사람이 진짜 단골이지."',hint:'같은 곳에 세 번'},
   {id:'gs-19',act:4,seq:4,title:'길잡이의 일',lm:'금강하구 · 진포 일대',reward:{title:'군산 안내인'},coming:true,
    story:'"이제 자네가 다른 사람에게 길을 알려 주게."',hint:'질문에 답하고 코스를 써 보게'},
-  {id:'gs-20',act:4,seq:5,title:'등대에 불을 켜다',lm:'말도 등대 방면',reward:{badge:'군산 길잡이',coupon:true},coming:true,
+  {id:'gs-20',act:4,seq:5,title:'등대에 불을 켜다',lm:'말도 등대 방면',reward:{badge:'군산 길잡이',coupon:true,perk:'2인 식사권'},coming:true,
    story:'"수첩이 다 찼네. 마지막 밥상은 자네가 차리게. 그리고 함께 등대에 불을 켜세."',hint:'마지막 밥상'}
  ],
  missions:[
@@ -719,7 +760,7 @@ const QUEST={
   {id:'gs-1-4',ch:'gs-1',seq:4,fin:true,title:'마무리 · 꼼꼼한 첫 기록',howto:'메뉴 2개 이상, 본문 400자 이상인 군산 리뷰',xp:30,rule:{area:QA,min_menus:2,min_len:400}},
   {id:'gs-2-1',ch:'gs-2',seq:1,title:'짬뽕 · 중식 리뷰',howto:'음식 종류 "중식"이나 메뉴 · 태그에 짬뽕 · 짜장',xp:10,rule:{area:QA,cats:['중식'],kw:['짬뽕','짜장','중식','중화','탕수육']}},
   {id:'gs-2-2',ch:'gs-2',seq:2,title:'해산물 리뷰',howto:'회 · 물회 · 조개 · 아귀 · 꽃게 · 박대 등',xp:10,rule:{area:QA,kw:SEA}},
-  {id:'gs-2-3',ch:'gs-2',seq:3,title:'국물 요리 리뷰',howto:'국밥 · 탕 · 찌개 · 칼국수 같은 국물 요리 (비 오는 날 조건은 0.0.15에서)',xp:10,rule:{area:QA,cats:['국밥·탕'],kw:['국밥','찌개','전골','칼국수','짬뽕','해장','국수','매운탕']}},
+  {id:'gs-2-3',ch:'gs-2',seq:3,title:'국물 요리 리뷰',howto:'국밥 · 탕 · 찌개 · 칼국수 같은 국물 요리 (비 오는 날 조건은 다음 버전에서)',xp:10,rule:{area:QA,cats:['국밥·탕'],kw:['국밥','찌개','전골','칼국수','짬뽕','해장','국수','매운탕']}},
   {id:'gs-2-4',ch:'gs-2',seq:4,fin:true,title:'마무리 · 추천 5개',howto:'2장에서 인정된 내 리뷰 하나가 추천 5개 이상 받기',xp:30,rule:{from_chapter:true,min_up:5}},
   {id:'gs-3-1',ch:'gs-3',seq:1,title:'빵집 리뷰',howto:'메뉴 · 가게 종류 · 태그에 빵 · 베이커리 · 제과',xp:10,rule:{area:QA,kw:['빵','베이커리','제과','단팥']}},
   {id:'gs-3-2',ch:'gs-3',seq:2,title:'카페 리뷰',howto:'음식 종류 "디저트 · 카페"',xp:10,rule:{area:QA,cats:['디저트·카페'],kw:['카페','커피']}},
@@ -1052,7 +1093,7 @@ function post(id){
   <div class="crumb"><a href="#home">CIRCLE</a><span>›</span><a href="#b-${p.b}">${esc(b.name)}</a>${p.cat?`<span>›</span><a href="#b-c-${p.cat}">${esc(p.cat)}</a>`:''}</div>
   <header class="post-h"><div class="chiprow">${p.head?`<span class="tag" style="color:var(--accent);font-weight:700">${p.head}</span>`:''}${p.ok?'<span class="tag ok">✓ 영수증 방문 인증</span>':''}${p.sponsor?'<span class="tag" style="font-weight:700">협찬 받음</span>':''}${p.w?`<span class="tag with">${p.w}랑 다녀옴</span>`:''}</div>
    <h1>${esc(p.title)}</h1>
-   <div class="author">${av(p.au)}<div class="who"><b>${esc(p.au)}</b> ${tierBadge(TIER_OF[p.au])}${u.badge?`<span class="badge">${u.badge}</span>`:''}<br><small>${u.lv} 등급 · <span class="num">${p.d.replace(/-/g,'.')}</span> · 조회 <span class="num">${p.v.toLocaleString()}</span></small></div>${p.au!==nick()?`<button class="btn follow ${S.follow[p.au]?'on':''}" type="button" data-follow="${esc(p.au)}">${S.follow[p.au]?'팔로잉':'팔로우'}</button>`:''}</div>
+   <div class="author">${av(p.au)}<div class="who"><b>${esc(p.au)}</b> ${titleTag(p.au)} ${tierBadge(TIER_OF[p.au])}${u.badge?`<span class="badge">${u.badge}</span>`:''}<br><small>${u.lv} 등급 · <span class="num">${p.d.replace(/-/g,'.')}</span> · 조회 <span class="num">${p.v.toLocaleString()}</span></small></div>${p.au!==nick()?`<button class="btn follow ${S.follow[p.au]?'on':''}" type="button" data-follow="${esc(p.au)}">${S.follow[p.au]?'팔로잉':'팔로우'}</button>`:''}</div>
    <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:6px">${reportBtn('post',p.id,p.authorId)}${isAdmin()&&!p.hidden?`<button type="button" class="link-btn" data-admhide="post-${p.id}">운영: 숨기기</button>`:''}</div></header>
   ${p.hidden?`<div class="warn-box"><span><b>숨겨진 글</b> · ${p.hidBy==='auto'?'신고가 3건 쌓여 운영진 확인 전까지 자동으로 가려졌어요.':'운영진이 운영 정책에 따라 숨겼어요.'} 지금은 글쓴이와 운영진에게만 보여요.${p.hidWhy&&p.hidBy!=='auto'?` 사유: ${esc(p.hidWhy)}`:''}</span>${isAdmin()?'<a class="btn" href="#admin">신고 처리 화면</a>':''}</div>`:''}
   ${isRev?`<section class="info-card" aria-label="방문 정보">
@@ -1379,7 +1420,7 @@ async function loadAdmin(){
   catch(e){ADM.err=koErr(e.message)}
   ADM.loading=false;if(location.hash==='#admin')render();
 }
-const ACT={quest_skip:'원정 확인 건너뛰기',auto_hide:'자동 숨김',hide:'숨김',restore:'숨김 해제·신고 기각',warn:'경고',suspend_7d:'7일 정지',ban:'영구 정지',unban:'정지 해제'};
+const ACT={quest_demo:'원정 시연 완료',quest_skip:'원정 확인 건너뛰기',auto_hide:'자동 숨김',hide:'숨김',restore:'숨김 해제·신고 기각',warn:'경고',suspend_7d:'7일 정지',ban:'영구 정지',unban:'정지 해제'};
 function userState(u){if(!u||!u.banned_until)return '';if(u.banned_until==='infinity')return '영구 정지';
   return new Date(u.banned_until)>Date.now()?kst(u.banned_until).slice(5).replace('-','.')+'까지 정지':''}
 function admCard(x){
@@ -1527,6 +1568,8 @@ function mePage(){
   <div class="notice-box">${modeNote()}</div>
   ${accountBox()}
   ${meQuest()}
+  ${meRewards()}
+  ${meCursor()}
   ${(()=>{const w=POSTS.filter(p=>S.scrap[p.id]);return `<section><div class="sec-h"><h2>가고 싶은 곳 <span class="num" style="color:var(--accent)">${w.length}</span></h2></div>${w.length?`<div class="same">${w.map(x=>`<a href="#post-${x.id}"><img src="${photo(x)}" alt=""><div><b>${esc(x.shop?x.shop.name:x.title)}</b><span class="meta">${x.shop?esc(x.shop.area.split(' ').slice(1).join(' ')):''}</span></div></a>`).join('')}</div>`:`<div class="hint">리뷰나 사진 카드의 ☆를 눌러 가고 싶은 곳을 담아 보세요.</div>`}</section>`})()}
   <section><div class="sec-h"><h2>내가 쓴 글 <span class="num" style="color:var(--accent)">${mine.length}</span></h2><a href="#write">리뷰 쓰기 →</a></div>
   ${mine.length?`<div class="simple">${mine.map(p=>`<a href="#post-${p.id}"><span>${p.hidden?'<span class="tag red">숨김</span> ':''}<span class="head">[${p.head}]</span>${esc(p.title)}</span><span class="meta num">${ddate(p.d)}</span></a>`).join('')}</div>`:`<div class="empty" style="border:1px dashed var(--line);border-radius:var(--r)">아직 쓴 글이 없어요. 최근에 다녀온 집부터 남겨 보세요.<br><br><a class="btn primary" href="#write">첫 리뷰 쓰기</a></div>`}</section>
@@ -1541,7 +1584,7 @@ function renderAuthUI(){
   else if(bar)bar.hidden=true;
   document.body.classList.toggle('has-bar',show);
   $('#auth-slot').innerHTML=u?`${isAdmin()?'<a class="btn" href="#admin">관리</a>':''}<a href="#me" class="me-link" aria-label="내 정보">${av(u.nickname)}</a>`:`<a class="btn" href="#login">로그인</a>`;
-  $('#me-box').innerHTML=u?`<a class="me" href="#me">${av(u.nickname)}<div><b>${esc(u.nickname)}</b> ${TIER_OF[u.nickname]?tierBadge(TIER_OF[u.nickname])||'<span class="tier">🍚 밥 한 공기</span>':`<span class="lv">· ${user(u.nickname).lv} 등급</span>`}<br><small>내 글 ${POSTS.filter(p=>p.au===u.nickname).length} · 내 정보 보기</small></div></a>`
+  $('#me-box').innerHTML=u?`<a class="me" href="#me">${av(u.nickname)}<div><b>${esc(u.nickname)}</b> ${titleTag(u.nickname)} ${TIER_OF[u.nickname]?tierBadge(TIER_OF[u.nickname])||'<span class="tier">🍚 밥 한 공기</span>':`<span class="lv">· ${user(u.nickname).lv} 등급</span>`}<br><small>내 글 ${POSTS.filter(p=>p.au===u.nickname).length} · 내 정보 보기</small></div></a>`
    :`<div class="me" style="flex-direction:column;align-items:stretch;gap:8px"><small style="color:var(--ink-soft)">로그인하면 리뷰를 쓰고 추천할 수 있어요.</small><div style="display:flex;gap:6px"><a class="btn" href="#login" style="flex:1">로그인</a><a class="btn" href="#signup" style="flex:1">회원가입</a></div></div>`;
   $('#mode-text').textContent=AUTH.mode==='supabase'?(AUTH.dbOk?'Supabase 연결됨 · 글·댓글·추천·신고·가입이 실제 DB에 저장됩니다 (활동 숫자는 아직 예시)':'Supabase 연결 실패 · 저장해 둔 글이나 예시 글을 보여 주는 중'):'CIRCLE 커뮤니티 프로토타입 · 데모 모드라 회원 정보는 이 브라우저에만 저장되고, 글과 사진은 예시입니다';
 }
@@ -1570,10 +1613,10 @@ async function loadQuest(){
   if(AUTH.mode!=='supabase'){Q.state='done';Q.err='demo';return null}
   if(!AUTH.user){Q.state='done';Q.err='login';return null}
   Q.state='loading';
-  try{Q.d=await rpc('quest_sync');Q.err='';Q.state='done';TIER_OF[nick()]=Q.d.tier;return Q.d}
+  try{Q.d=await rpc('quest_sync');Q.err='';Q.state='done';Q.no13=!('rewards' in Q.d);Q.d.claimed=Q.d.claimed||[];Q.d.rewards=Q.d.rewards||[];Q.d.coupons=Q.d.coupons||[];TIER_OF[nick()]=Q.d.tier;applyCursor();if(Q.d.title_on)TITLE_OF[nick()]=Q.d.title_on;else delete TITLE_OF[nick()];return Q.d}
   catch(e){Q.state='done';Q.err=/quest_sync|function|schema cache|404/i.test(e.message+e.status)?'sql':koErr(e.message);return null}
 }
-async function loadTiers(){if(!DB_ON)return;try{(await sb('/rest/v1/rpc/quest_tiers',{method:'POST',body:{}})).forEach(r=>TIER_OF[r.nickname]=r.tier)}catch(e){}}
+async function loadTiers(){if(!DB_ON)return;try{(await sb('/rest/v1/rpc/quest_tiers',{method:'POST',body:{}})).forEach(r=>{TIER_OF[r.nickname]=r.tier;if(r.title)TITLE_OF[r.nickname]=r.title})}catch(e){}}
 function qRefresh(){const h=location.hash.slice(1);if(h.startsWith('quest')||h==='me')render();else if(h==='write')paintQHint()}
 /* 리뷰가 원정에서 인정되지 않는 이유 (서버 quest_post_ok 와 같은 기준) */
 function qWhyNot(p){const len=(p.body||[]).join('').length;
@@ -1587,7 +1630,7 @@ const qNote=()=>Q.err==='demo'?'<div class="notice-box">데모 모드라 원정 
  :Q.err==='sql'?'<div class="warn-box"><span>원정 기능을 쓰려면 Supabase SQL Editor에서 <b>circle-ver.0.0.12.sql</b>을 실행해 주세요. 지금은 내용만 보여 드려요.</span></div>'
  :Q.err?`<div class="warn-box"><span>${esc(Q.err)}</span></div>`:'';
 function qStatus(m){const g=qProg(m.id);
-  if(g&&g.s==='confirmed')return '<span class="qs ok">완료</span>';
+  if(g&&g.s==='confirmed')return g.demo?'<span class="qs ok">완료 (시연)</span>':'<span class="qs ok">완료</span>';
   if(g&&g.s==='pending'){const left=Math.max(0,Math.ceil((new Date(g.until)-Date.now())/864e5));return `<span class="qs wait">확인 중 · D-${left}</span>`}
   if(g&&g.s==='revoked')return `<span class="qs bad" title="${esc(g.why||'')}">취소됨</span>`;
   return '<span class="qs">아직</span>'}
@@ -1599,7 +1642,7 @@ function questHead(){
    <div class="q-me"><div class="q-tier"><span class="q-ti">${TIERS[i].i}</span><div><small>상차림 등급</small><b>${esc(t)}</b></div></div>
     <div class="q-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
     <small class="num">${xp}점${nx?` · 다음 "${nx[1]}"까지 ${Math.max(0,nx[0]-xp)}점 + ${nx[2]}`:''}</small>
-    <div class="q-stats"><span>채운 쪽 <b class="num">${done}</b>/20</span><span>확인 중 <b class="num">${wait}</b></span></div></div></section>`}
+    <div class="q-stats"><span>채운 쪽 <b class="num">${done}</b>/20</span><span>확인 중 <b class="num">${wait}</b></span>${(()=>{const n=QUEST.chapters.filter(c=>qClaimable(c.id)).length;return n?`<span>🎁 받을 보상 <b class="num">${n}</b></span>`:''})()}</div></div></section>`}
 function questTabs(cur){return `<div class="seg q-tabs" role="tablist"><a href="#quest" role="tab" class="${cur==='book'?'on':''}" aria-selected="${cur==='book'}">본편 · 20장</a><a href="#quest-course" role="tab" class="${cur==='course'?'on':''}" aria-selected="${cur==='course'}">여행 코스 고르기</a></div>`}
 function questPage(){
   if(Q.state==='idle'){loadQuest().then(qRefresh)}
@@ -1607,9 +1650,9 @@ function questPage(){
   return `<div class="page">${questHead()}${qNote()}
   ${run?qRunBox(run):''}
   ${questTabs('book')}
-  ${QUEST.acts.map(a=>`<section><div class="sec-h"><h2>${a.n}막 · ${esc(a.name)} <small>${esc(a.d)}</small></h2>${a.n>1?`<small>${a.n}막은 0.0.13에서 열려요 · 일부 장은 여행 코스로 지금 갈 수 있어요</small>`:''}</div>
+  ${QUEST.acts.map(a=>`<section><div class="sec-h"><h2>${a.n}막 · ${esc(a.name)} <small>${esc(a.d)}</small></h2>${a.n>1?`<small>${a.n}막 미션은 다음 버전에서 열려요 · 일부 장은 여행 코스로 지금 갈 수 있어요</small>`:''}</div>
    <div class="q-grid">${QUEST.chapters.filter(c=>c.act===a.n).map(c=>{const ms=qMissions(c.id),n=ms.filter(m=>qDone(m.id)).length,open=qChOpen(c),done=qChDone(c.id),conf=qChDone(c.id,true);
-     const st=conf?`<span class="q-stamp">${esc(c.reward.stamp||c.reward.title||c.reward.badge||c.reward.frame||'완료')}</span>`:done?'<span class="qs wait">확인 중</span>':c.coming?'<span class="qs">준비 중</span>':open?`<span class="qs on">${n}/${ms.length}</span>`:'<span class="qs">🔒 잠김</span>';
+     const st=qClaimable(c.id)?'<span class="qs wait">🎁 보상 받기</span>':conf?`<span class="q-stamp">${esc(c.reward.stamp||c.reward.title||c.reward.badge||c.reward.frame||'완료')}</span>`:done?'<span class="qs wait">확인 중</span>':c.coming?'<span class="qs">준비 중</span>':open?`<span class="qs on">${n}/${ms.length}</span>`:'<span class="qs">🔒 잠김</span>';
      const no=(c.act-1)*5+c.seq;
      return `<a class="q-ch ${open||done?'':'locked'} ${conf?'done':''} ${c.seq===5?'fin':''}" href="#quest-${c.id}"><span class="q-no num">${no}장</span><b>${esc(c.title)}</b><small>📍 ${esc(c.lm)}</small>${st}</a>`}).join('')}</div></section>`).join('')}
   <div class="notice-box">미션은 <b>조건에 맞는 리뷰</b>로 깨요. 점수 6개 · 메뉴 1개 이상 · 본문 200자 이상인 리뷰만 인정되고, 협찬 리뷰는 빠져요. 리뷰 1편은 미션 2개까지, 깬 미션은 3일 동안 "확인 중"이었다가 신고 · 숨김이 없으면 확정돼요.</div>
@@ -1620,14 +1663,14 @@ function chapterPage(id){
   const ms=qMissions(id),open=qChOpen(c),no=(c.act-1)*5+c.seq,run=qRun(),rc=run&&qCourse(run.course);
   const inRun=rc?ms.filter(m=>rc.stops.some(s=>s[1]===m.id)).map(m=>m.id):[];
   const used=[...new Set(ms.map(m=>qProg(m.id)).filter(g=>g&&g.s!=='revoked'&&g.post).map(g=>g.post))].map(findPost).filter(Boolean);
-  const rw=c.reward,rwt=[rw.stamp&&`도장 "${rw.stamp}"`,rw.title&&`칭호 "${rw.title}"`,rw.frame&&esc(rw.frame),rw.badge&&`배지 "${rw.badge}"`,rw.coupon&&'제휴 식당 쿠폰 (0.0.14부터)'].filter(Boolean).join(' · ');
+  const rw=c.reward,rwt=[rw.stamp&&`도장 "${rw.stamp}"`,rw.title&&`칭호 "${rw.title}"`,rw.frame&&esc(rw.frame),rw.badge&&`배지 "${rw.badge}"`,rw.coupon&&`제휴 식당 쿠폰 (${esc(rw.perk||'혜택')})`].filter(Boolean).join(' · ');
   return `<div class="page">
   <div class="crumb"><a href="#quest">군산 원정</a><span>›</span><span>${c.act}막</span><span>›</span><span>${no}장</span></div>
   <section class="q-page"><p class="q-kicker">수첩 ${no}쪽 · ${c.act}막 ${esc(QUEST.acts[c.act-1].name)}</p><h1>${esc(c.title)}</h1>
    <blockquote>${esc(c.story)}</blockquote>
-   <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)} <small class="hint">(랜드마크 체크인은 0.0.14에서)</small></dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
-   ${used.length?`<div class="q-filled"><small>이 쪽에 채운 내 기록</small>${used.map(p=>`<a href="#post-${p.id}">“${esc(p.title)}”</a>`).join('')}</div>`:''}</section>
-  ${qNote()}
+   <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)} <small class="hint">(랜드마크 체크인은 다음 버전에서)</small></dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
+   ${used.length?`<div class="q-filled"><small>이 쪽에 채운 내 기록</small>${used.map(p=>`<a href="#post-${p.id}">“${esc(p.title)}”</a>`).join('')}</div>`:''}${qClaimBox(c)}</section>
+  ${qNote()}${qDemoBox(c)}
   ${!open&&!inRun.length?`<div class="notice-box">${c.coming?'본편에서는 아직 준비 중인 장이에요. 이 장의 미션 일부는 <a href="#quest-course"><b>여행 코스</b></a>로 지금 깰 수 있어요.':c.seq===5?'같은 막의 1~4장을 다 깨면 열려요.':'앞 막을 다 깨면 열려요.'}</div>`:''}
   <section><div class="sec-h"><h2>미션 <small>${ms.filter(m=>qDone(m.id)).length}/${ms.length}</small></h2>${AUTH.user&&(open||inRun.length)?'<a href="#write" data-qwrite>이 장 리뷰 쓰기 →</a>':''}</div>
    <div class="q-ms">${ms.map(m=>{const g=qProg(m.id),p=g&&g.post&&g.s!=='revoked'?findPost(g.post):null;
@@ -1657,7 +1700,7 @@ function coursePage(){
   ${run&&qCourse(run.course)?`<section><div class="sec-h"><h2>진행 중인 코스</h2></div>${card({c:qCourse(run.course),hit:0})}</section>`:''}
   ${(()=>{const rest=list.filter(x=>!run||x.c.id!==run.course);return `<section><div class="sec-h"><h2>${ready?'나에게 맞는 코스':'코스 전체'} <small class="num">${rest.length}개</small></h2>${ready?'':'<small>일정 · 이동을 고르면 맞는 코스만 보여요</small>'}</div>
    <div class="q-courses">${rest.map(card).join('')||`<div class="empty">${list.length?'진행 중인 코스 말고는 맞는 코스가 없어요':'맞는 코스가 없어요'}</div>`}</div></section>`})()}
-  <div class="notice-box">코스를 시작한 뒤 쓴 리뷰만 코스 미션으로 인정돼요. 일정 시간 제한과 랜드마크 체크인 · 쿠폰은 0.0.14에서 붙어요. 동행 태그에 따라 미션 문구가 바뀌는 기능도 다음 단계예요.</div></div>`}
+  <div class="notice-box">코스를 시작한 뒤 쓴 리뷰만 코스 미션으로 인정돼요. 일정 시간 제한과 랜드마크 체크인은 다음 버전에서 붙어요. 동행 태그에 따라 미션 문구가 바뀌는 기능도 다음 단계예요.</div></div>`}
 /* 글쓰기: 고른 가게로 도전할 수 있는 미션 안내 (주소 조건만 미리 봄, 실제 판정은 등록 뒤 서버에서) */
 function qOpenFor(m){const c=qc(m.ch),run=qRun(),rc=run&&qCourse(run.course);
   return !qDone(m.id)&&!m.rule.agg&&!m.fin&&(qChOpen(c)||(rc&&rc.stops.some(s=>s[1]===m.id)))}
@@ -1668,8 +1711,53 @@ function qHintInner(){if(W.type!=='review'||!W.shop)return '';
   if(!ms.length)return '';
   return `<div class="q-hint"><b>🧭 이 가게로 도전할 수 있는 군산 원정 미션</b><ul>${ms.map(m=>`<li><b>${esc(qc(m.ch).title)}</b> · ${esc(m.title)} <small>${esc(m.howto)}</small></li>`).join('')}</ul><small>점수 6개 · 메뉴 1개 이상 · 본문 200자 이상이어야 인정돼요. 등록하면 자동으로 확인해요.</small></div>`}
 function paintQHint(){const el=$('#qhint');if(el)el.innerHTML=qHintInner()}
-function meQuest(){const d=Q.d;if(!d)return '';const stamps=QUEST.chapters.filter(c=>qChDone(c.id,true));
+function meQuest(){if(AUTH.user&&Q.state==='idle')loadQuest().then(qRefresh);const d=Q.d;if(!d)return '';const stamps=QUEST.chapters.filter(c=>qChDone(c.id,true));
   return `<section><div class="sec-h"><h2>군산 원정</h2><a href="#quest">원정 지도 →</a></div><div class="q-mebox">${tierBadge(d.tier)||'<span class="tier">🍚 밥 한 공기</span>'}<span class="num">${d.xp}점</span><span>채운 쪽 <b class="num">${stamps.length}</b>/20</span>${stamps.map(c=>`<span class="q-stamp sm">${esc(c.reward.stamp||c.reward.title||c.reward.frame||c.reward.badge)}</span>`).join('')}</div></section>`}
+
+
+/* ---------- 0.0.13 보상 받기 · 쿠폰함 · 칭호 ---------- */
+const TITLE_OF={};
+const qClaimed=ch=>!!(Q.d&&(Q.d.claimed||[]).includes(ch));
+const qClaimable=ch=>!!(Q.d&&!Q.no13&&qChDone(ch,true)&&!qClaimed(ch));
+const titleTag=n=>TITLE_OF[n]?`<span class="q-title">「${esc(TITLE_OF[n])}」</span>`:'';
+const RWK={stamp:'도장',title:'칭호',frame:'테두리',badge:'배지'};
+function couponCard(c,big){const off=c.status!=='issued';
+  return `<div class="coupon ${off?'off':''}"><small>${esc(c.shop)} · ${esc(qc(c.source)?qc(c.source).title+' 보상':'원정 보상')}</small><b>${esc(c.perk)}</b><span class="code">${esc(c.code)}</span>
+   <small>${off?({used:'사용함',expired:'기한 지남',revoked:'취소됨'}[c.status]||c.status):`<span class="num">${kst(c.until).slice(0,10).replace(/-/g,'.')}</span>까지 · 사장님께 이 화면을 보여 주세요`}</small></div>`}
+function showReward(r){let d=$('#reward-dlg');
+  if(!d){d=document.createElement('dialog');d.id='reward-dlg';d.className='modal reward';document.body.appendChild(d)}
+  const t=r.rewards.find(x=>x.kind==='title'||x.kind==='badge');
+  d.innerHTML=`<div class="rw"><p class="q-kicker" style="color:var(--accent)">🎁 보상을 받았어요</p><h2>${esc(r.title)}</h2>
+   <div class="rw-stamps">${r.rewards.map(x=>`<span class="q-stamp"><span><span class="rw-kind">${RWK[x.kind]}</span>${esc(x.label)}</span></span>`).join('')}</div>
+   ${r.coupon?couponCard(Object.assign({status:'issued',source:r.chapter},r.coupon)):''}
+   <p>${r.coupon?'쿠폰은 <b>내 정보 › 쿠폰함</b>에 들어 있어요. ':''}받은 보상은 내 정보에서 다시 볼 수 있어요.</p>
+   <div class="rw-btns">${t?`<button type="button" class="btn" data-qtitle="${esc(t.label)}">칭호 「${esc(t.label)}」 달기</button>`:''}${r.coupon?'<a class="btn" href="#me" data-qclose>쿠폰함 보기</a>':''}<button type="button" class="btn primary" data-qclose>닫기</button></div></div>`;
+  d.showModal()}
+function qClaimBox(c){if(!AUTH.user||!Q.d)return '';
+  if(Q.no13&&qChDone(c.id,true))return '<div class="q-claim"><span>🎉 이 쪽을 다 채웠어요! 보상을 받으려면 Supabase에서 <b>circle-ver.0.0.13.sql</b>을 실행해 주세요.</span></div>';
+  if(qClaimable(c.id))return `<div class="q-claim"><span>🎉 이 쪽을 다 채웠어요! <b>보상을 받아 가세요.</b></span><button type="button" class="btn gold" data-qclaim="${c.id}">🎁 보상 받기</button></div>`;
+  if(qClaimed(c.id))return '<div class="q-claim" style="border-style:solid"><span>✓ 이 장의 보상을 받았어요</span></div>';
+  return ''}
+function qDemoBox(c){if(Q.no13)return isAdmin()&&Q.d?'<div class="notice-box">발표 시연용 "이 장 바로 완료" 버튼은 <b>circle-ver.0.0.13.sql</b>을 실행하면 나타나요.</div>':'';if(!isAdmin()||!Q.d||qChDone(c.id,true)||!qMissions(c.id).length)return '';
+  return `<div class="notice-box">발표 시연용 · <button type="button" class="link-btn" data-qdemo="${c.id}"><b>관리자 본인 계정으로 이 장 바로 완료</b></button> (리뷰 없이 미션을 확정해요. 관리 기록에 남아요)</div>`}
+function meRewards(){const d=Q.d;if(!d)return '';if(Q.no13)return '<div class="notice-box">받은 보상 · 쿠폰함 · 칭호는 Supabase에서 <b>circle-ver.0.0.13.sql</b>을 실행하면 보여요.</div>';
+  const titles=d.rewards.filter(x=>x.kind==='title'||x.kind==='badge'),on=d.title_on;
+  return `<section><div class="sec-h"><h2>받은 보상 <span class="num" style="color:var(--accent)">${d.rewards.length}</span></h2></div>
+   ${d.rewards.length?`<div class="q-rewards">${d.rewards.map(x=>`<span class="q-stamp sm" title="${RWK[x.kind]}">${esc(x.label)}</span>`).join('')}</div>`:'<div class="hint">장을 다 채우고 "보상 받기"를 누르면 도장 · 칭호 · 쿠폰이 여기 모여요.</div>'}
+   ${titles.length?`<div class="field" style="margin-top:12px"><span class="lbl">닉네임 옆 칭호</span><div class="chiprow">${titles.map(x=>`<button type="button" class="chip ${on===x.label?'on':''}" data-qtitle="${esc(x.label)}" aria-pressed="${on===x.label}">「${esc(x.label)}」</button>`).join('')}<button type="button" class="chip ${on?'':'on'}" data-qtitle="">달지 않기</button></div></div>`:''}</section>
+  <section><div class="sec-h"><h2>쿠폰함 <span class="num" style="color:var(--accent)">${d.coupons.filter(c=>c.status==='issued').length}</span></h2><small>사장님 사용 처리는 다음 버전에서</small></div>
+   ${d.coupons.length?`<div class="coupons">${d.coupons.map(c=>couponCard(c)).join('')}</div>`:'<div class="hint">막 마무리 장(5 · 10 · 15 · 20장) 보상으로 제휴 식당 쿠폰을 받아요.</div>'}</section>`}
+
+
+/* ---------- 0.0.14 등급별 마우스 커서 ---------- */
+const CURSORS=["data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><path d=%22M15 21 Q23.5 13 31 21 Z%22 fill=%22%23ffffff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 21 H31.5 Q31 29 23 29.5 Q15 29 14.5 21 Z%22 fill=%22%23c9a27a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2220%22 cy=%2218.6%22 r=%22.8%22 fill=%22%23e8e0d0%22/><circle cx=%2224%22 cy=%2217.2%22 r=%22.8%22 fill=%22%23e8e0d0%22/><circle cx=%2227%22 cy=%2218.9%22 r=%22.8%22 fill=%22%23e8e0d0%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>", "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><ellipse cx=%2223%22 cy=%2225%22 rx=%228.6%22 ry=%225%22 fill=%22%23f5f1ea%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><ellipse cx=%2220.5%22 cy=%2224%22 rx=%223.4%22 ry=%222%22 fill=%22%23d2452a%22/><ellipse cx=%2225.8%22 cy=%2224.6%22 rx=%223%22 ry=%221.8%22 fill=%22%235aa13a%22/><path d=%22M17 15 L29 22%22 stroke=%22%238a5a2b%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/><path d=%22M18.5 13.6 L30 20.6%22 stroke=%22%238a5a2b%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>", "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2213.5%22 y=%2222%22 width=%2218%22 height=%227%22 rx=%221.6%22 fill=%22%23a0673a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M15.5 22 Q18.7 16.6 22 22 Z%22 fill=%22%23fff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M23 22 H30 Q29.6 17.4 26.5 17.4 Q23.4 17.4 23 22 Z%22 fill=%22%23e8623c%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><rect x=%2217%22 y=%2224.4%22 width=%2211%22 height=%221.2%22 rx=%22.6%22 fill=%22%237a4a24%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>", "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2212.5%22 y=%2221%22 width=%2219%22 height=%224%22 rx=%221.2%22 fill=%22%23b3261e%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 25 V30 M29.5 25 V30%22 stroke=%22%237a1712%22 stroke-width=%222%22 stroke-linecap=%22round%22/><circle cx=%2216.8%22 cy=%2219.4%22 r=%222.6%22 fill=%22%23f2b632%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2218.6%22 r=%223%22 fill=%22%23fff%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2227.4%22 cy=%2219.4%22 r=%222.6%22 fill=%22%235aa13a%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2218.6%22 r=%221.2%22 fill=%22%23ff8aa8%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>", "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22><g transform=%22translate%28-1.6,-1.2%29%22><rect x=%2212.5%22 y=%2224%22 width=%2219%22 height=%224.6%22 rx=%221.4%22 fill=%22%23d4a017%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><path d=%22M14.5 22.5 L15.5 14.5 L19 18.5 L22 12.5 L25 18.5 L28.5 14.5 L29.5 22.5 Z%22 fill=%22%23f7c948%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2222%22 cy=%2212.2%22 r=%221.3%22 fill=%22%23e63946%22 stroke=%22%232a2117%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/><circle cx=%2215.4%22 cy=%2214.3%22 r=%221%22 fill=%22%23e63946%22/><circle cx=%2228.6%22 cy=%2214.3%22 r=%221%22 fill=%22%23e63946%22/><rect x=%2215%22 y=%2220%22 width=%2214%22 height=%221.6%22 fill=%22%23e0a800%22/></g><path d=%22M1.5 1.5 L1.5 17 L5.6 13.2 L8.4 19.6 L11 18.5 L8.3 12.2 L13.8 12.2 Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/></svg>"];
+const curOff=()=>!!demoLoad('circle-cursor-off');
+function myTierIdx(){if(!AUTH.user)return -1;const t=(Q.d&&Q.d.tier)||TIER_OF[nick()]||'밥 한 공기';return tierIdx(t)}
+function applyCursor(){const i=myTierIdx(),el=document.documentElement;if(i<0||curOff())delete el.dataset.cur;else el.dataset.cur=i}
+function meCursor(){if(!AUTH.user)return '';const i=myTierIdx(),off=curOff();
+  return `<section><div class="sec-h"><h2>등급 커서</h2><button type="button" class="btn" data-curtoggle style="padding:4px 12px;font-size:12.5px">${off?'등급 커서 켜기':'기본 커서로 보기'}</button></div>
+   <div class="cur-row">${TIERS.map((t,k)=>`<div class="cur-card ${k===i&&!off?'on':''} ${k>i?'lock':''}"><img src="${CURSORS[k]}" alt="${t.n} 커서"><b>${t.n}</b><span class="hint">${k===i?(off?'꺼 둠':'지금 쓰는 중'):k<i?'지난 등급':'🔒 등급을 올리면'}</span></div>`).join('')}</div>
+   <p class="hint" style="margin-top:8px">상차림 등급이 오르면 마우스 커서도 바뀌어요. 글자를 쓰는 칸에서는 기본 커서가 나와요.</p></section>`}
 
 /* ---------- 라우팅 ---------- */
 function route(){
@@ -1689,14 +1777,14 @@ function route(){
   else if(h==='quest-course'){cur='quest';html=coursePage()}
   else if(h.startsWith('quest-')){cur='quest';html=chapterPage(h.slice(6))}
   else html=home();
-  renderNav(cur);renderAuthUI();$('#app').innerHTML=html;afterRender(h);
+  renderNav(cur);renderAuthUI();applyCursor();$('#app').innerHTML=html;afterRender(h);
 }
 function render(){route()}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h;window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 /* ---------- 이벤트 ---------- */
-document.addEventListener('click',e=>{const a=e.target.closest('[data-qwrite]');if(a){S.writeBoard='jeonbuk';W.type='review'}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-qwrite]');if(a){S.writeBoard='jeonbuk';W.type='review'}const c=e.target.closest('a[data-qclose]');if(c){const g=$('#reward-dlg');if(g)g.close()}},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr.row');if(!t)return;
   const d=t.dataset;
@@ -1705,6 +1793,11 @@ document.addEventListener('click',e=>{
     if(Q.busy)return;Q.busy=true;t.disabled=true;
     (d.qstart!=null?rpc('quest_start_course',{p_course:d.qstart}):rpc('quest_stop_course')).then(r=>{Q.d=r;Q.busy=false;render();window.scrollTo(0,0);toast(d.qstart!=null?(r.new?`코스를 시작했어요. 미션 ${r.new}개를 바로 깼어요`:'코스를 시작했어요. 이제 쓰는 리뷰가 코스 미션으로 확인돼요'):'코스를 그만뒀어요. 채운 쪽은 그대로 남아요')})
       .catch(err=>{Q.busy=false;t.disabled=false;toast(koErr(err.message))});return}
+  if(d.curtoggle!=null){demoSave('circle-cursor-off',curOff()?null:1);render();toast(curOff()?'기본 커서로 바꿨어요':'등급 커서를 켰어요');return}
+  if(d.qclose!=null){const g=$('#reward-dlg');if(g)g.close();return}
+  if(d.qclaim!=null){if(Q.busy)return;Q.busy=true;t.disabled=true;rpc('quest_claim_reward',{p_chapter:d.qclaim}).then(r=>{Q.busy=false;Q.d=r.state;TIER_OF[nick()]=Q.d.tier;render();showReward(r)}).catch(err=>{Q.busy=false;t.disabled=false;toast(koErr(err.message))});return}
+  if(d.qdemo!=null){if(Q.busy)return;Q.busy=true;t.disabled=true;rpc('quest_admin_complete',{p_chapter:d.qdemo}).then(r=>{Q.busy=false;Q.d=r;TIER_OF[nick()]=r.tier;render();toast('시연: 이 장을 바로 완료했어요. 이제 보상을 받아 보세요')}).catch(err=>{Q.busy=false;t.disabled=false;toast(koErr(err.message))});return}
+  if(d.qtitle!=null){if(Q.busy)return;Q.busy=true;rpc('quest_equip_title',{p_title:d.qtitle||null}).then(r=>{Q.busy=false;if(Q.d)Q.d.title_on=r.title_on;if(r.title_on)TITLE_OF[nick()]=r.title_on;else delete TITLE_OF[nick()];const g=$('#reward-dlg');if(g&&g.open)g.close();render();toast(r.title_on?`칭호 「${r.title_on}」를 달았어요`:'칭호를 뗐어요')}).catch(err=>{Q.busy=false;toast(koErr(err.message))});return}
   if(d.qskip!=null){t.disabled=true;rpc('quest_admin_skip').then(n=>{toast(`확인 중이던 미션 ${n}개를 확정 처리했어요`);Q.state='idle';ADM.loaded=false;render()}).catch(err=>{t.disabled=false;toast(koErr(err.message))});return}
   if(t.matches('tr.row')){if(!e.target.closest('a'))go('post-'+d.go);return}
   if(d.wx){if(d.wx==='me')wxMyPlace();else{WX.demo=d.wx==='live'?null:d.wx;if(!WX.demo&&WX.state!=='ok')loadWeather(true);paintWx()}return}
