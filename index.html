@@ -121,6 +121,19 @@ main{min-width:0}
 .pcard .stats{margin-left:auto;display:flex;gap:10px}
 .pcard .score{font-family:var(--f-num);font-weight:600;color:var(--accent);font-size:13px}
 
+/* weather (0.0.11) */
+.wx-sec .wx-me{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap}
+.wx-now{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r);background:var(--accent-soft);margin-bottom:14px}
+.wx-now .wx-ic{font-size:34px;line-height:1}
+.wx-now b{font-size:16px}
+.wx-now p{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}
+.wx-now .tag{margin-left:6px;font-size:11.5px}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.wx-grid .pcard{margin-bottom:0}
+.wx-try{margin-top:12px;align-items:center}
+.wx-try .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:640px){.wx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wx-now{padding:12px 14px}}
+
 /* curation */
 .cur-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .coll{display:flex;flex-direction:column;gap:10px}
@@ -420,6 +433,67 @@ dialog.modal textarea{min-height:84px}
 .manual-shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .manual-shop .wide{grid-column:1/-1}
 @media (max-width:600px){.manual-shop{grid-template-columns:minmax(0,1fr)}.post-map{height:200px}}
+
+/* 0.0.12 지역 원정 */
+.tier{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fff3d6;color:#8a5a00;white-space:nowrap;vertical-align:middle}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tier{background:#3a2e12;color:#f3c867}}
+.q-hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:22px;border-radius:var(--r);background:linear-gradient(135deg,#1d3557,#274c77);color:#f6f1e7}
+.q-hero h1{margin:2px 0 8px;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.15}
+.q-hero p{margin:0;font-size:14px;line-height:1.7;opacity:.92}
+.q-kicker{font-size:12.5px!important;letter-spacing:.04em;opacity:.75!important;font-weight:700}
+.q-me{background:rgba(255,255,255,.1);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;align-self:start}
+.q-tier{display:flex;gap:10px;align-items:center}.q-tier small{display:block;font-size:11.5px;opacity:.75}.q-tier b{font-size:18px}
+.q-ti{font-size:30px;line-height:1}
+.q-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.q-bar span{display:block;height:100%;background:#ffcf5c}
+.q-me>small{font-size:12px;opacity:.85}
+.q-stats{display:flex;gap:14px;font-size:13px}
+.q-tabs{align-self:flex-start}.q-tabs a{padding:7px 16px;font-size:14px}.q-tabs a.on{background:var(--ink);color:var(--bg);font-weight:700}
+.q-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.q-ch{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);min-height:122px}
+.q-ch:hover{border-color:var(--ink)}
+.q-ch b{font-size:14.5px;line-height:1.35}.q-ch small{font-size:12px;color:var(--ink-soft);line-height:1.4}
+.q-ch .qs,.q-ch .q-stamp{margin-top:auto;align-self:flex-start}
+.q-ch.locked{background:var(--chip);opacity:.75}
+.q-ch.fin{border-style:dashed}
+.q-ch.done{border-color:#2c6e49}
+.q-no{font-size:11.5px;color:var(--ink-soft);font-weight:700}
+.qs{display:inline-flex;align-items:center;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink-soft);white-space:nowrap;font-weight:700}
+.qs.on{background:var(--accent-soft);color:var(--accent)}.qs.ok{background:var(--good-soft);color:var(--good)}
+.qs.wait{background:#fff3d6;color:#8a5a00}.qs.bad{background:var(--accent-soft);color:var(--accent)}
+.q-stamp{display:inline-flex;align-items:center;font-size:12px;font-weight:800;color:#b3261e;border:2px solid #b3261e;border-radius:6px;padding:1px 8px;transform:rotate(-4deg);background:transparent}
+.q-stamp.sm{font-size:11px;padding:0 6px}
+.q-page{padding:24px 26px;border-radius:var(--r);background:#fbf3df;color:#2a2117;border:1px solid #e6d6b0;box-shadow:0 1px 0 #e6d6b0,0 6px 18px rgba(0,0,0,.05)}
+.q-page h1{margin:4px 0 12px;font-family:var(--f-display);font-weight:400;font-size:28px}
+.q-page blockquote{margin:0 0 16px;font-size:16px;line-height:2;font-style:italic}
+.q-page .kv dt{color:#7a6646}.q-page .hint{color:#7a6646}
+.q-filled{margin-top:14px;display:flex;flex-direction:column;gap:2px}.q-filled small{color:#7a6646}
+.q-filled a{font-family:'Nanum Pen Script','Gamja Flower',cursive,var(--f-body);font-size:19px;color:#1d3557}
+.q-ms{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.q-m{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.q-m p{margin:3px 0 0;font-size:13.5px;color:var(--ink-soft)}.q-m.fin b{color:var(--accent)}
+.q-run{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--accent);border-radius:var(--r);background:var(--accent-soft)}
+.q-run small{display:block;color:var(--ink-soft);font-size:12px}
+.q-pick{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.q-tg{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center}
+.q-tg .lbl{font-weight:700;font-size:14px}.q-tg small{color:var(--ink-soft);font-weight:400;font-size:11.5px;display:block}
+.q-intro{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.7}
+.q-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q-course{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.q-course.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.q-ct{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.q-ct b{font-size:17px;display:block;margin-bottom:6px}
+.q-stops{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.q-stops li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:start}
+.q-stops li>.num{font-size:11.5px;color:var(--accent);font-weight:700;padding-top:2px}
+.q-stops small{display:block;color:var(--ink-soft);font-size:12px}
+.q-cf{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:auto}
+.q-hint{margin-top:10px;padding:12px 14px;border-radius:10px;background:#eef3fa;border:1px solid #c9d8ec;font-size:13.5px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .q-hint{background:#17233a;border-color:#2c3e5f}}
+.q-hint ul{margin:6px 0;padding-left:18px}.q-hint li small{color:var(--ink-soft);display:block}.q-hint>small{color:var(--ink-soft)}
+.q-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(135deg,#1d3557,#274c77);color:#f6f1e7}
+.q-banner b{font-size:16px}.q-banner p{margin:3px 0 0;font-size:13px;opacity:.85}
+.q-mebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.snav-q{color:var(--accent)!important;font-weight:800}
+@media (max-width:860px){.q-hero{grid-template-columns:1fr}.q-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.q-courses{grid-template-columns:1fr}.q-tg{grid-template-columns:1fr;gap:6px}.q-hero h1{font-size:25px}}
 </style>
 
 <div class="proto" id="mode-text">CIRCLE 커뮤니티 프로토타입</div>
@@ -574,9 +648,11 @@ const BOARDS=[
  {id:'gangnam',name:'서울 강남',g:'지역 리뷰',d:'강남, 서초, 송파, 강동 등 한강 남쪽 맛집 기록.'},
  {id:'gyeonggi',name:'경기 · 인천',g:'지역 리뷰',d:'수원, 판교, 의정부, 인천 등 수도권 맛집 기록.'},
  {id:'busan',name:'부산 · 경남',g:'지역 리뷰',d:'부산, 창원, 통영 등 경남권 맛집 기록.'},
+ {id:'jeonbuk',name:'전북 · 군산',g:'지역 리뷰',d:'군산, 전주, 익산 등 전북 맛집 기록. 군산 원정 미션도 여기서.'},
  {id:'c-한식',name:'한식',g:'음식별',cat:'한식'},
  {id:'c-국밥·탕',name:'국밥 · 탕',g:'음식별',cat:'국밥·탕'},
  {id:'c-면',name:'면 요리',g:'음식별',cat:'면'},
+ {id:'c-중식',name:'중식',g:'음식별',cat:'중식'},
  {id:'c-분식·야식',name:'분식 · 야식',g:'음식별',cat:'분식·야식'},
  {id:'c-일식',name:'일식',g:'음식별',cat:'일식'},
  {id:'c-양식',name:'양식',g:'음식별',cat:'양식'},
@@ -584,6 +660,103 @@ const BOARDS=[
  {id:'qna',name:'질문 · 추천 요청',g:'이야기',d:'"강남역 10명 회식 어디가 좋을까요?" 같은 질문을 올려 주세요.'},
  {id:'free',name:'자유 게시판',g:'이야기',d:'맛집 이야기라면 무엇이든.'},
 ];
+/* CIRCLE 0.0.12 지역 원정 데이터 (군산) — HTML에 그대로 넣고, SQL insert 문도 이 파일에서 만듦 */
+const QA='군산';
+const OLD=['월명동','영화동','장미동','신창동','중앙로','해망동','금광동','신흥동','죽성동','월명로'];
+const SEA=['횟집','회덮밥','모둠회','물회','생선회','조개','아귀','꽃게','게장','박대','해물','해산물','생선','우럭','전어','주꾸미','바지락','매운탕'];
+const LAKE=['나운동','미룡동','개정동','조촌동','지곡동'];
+const ISLE=['옥도면'];
+const QUEST={
+ region:{id:'jeonbuk',name:'군산',title:'등대지기의 맛 수첩',
+  intro:'군산 앞바다 섬의 등대를 40년 지킨 도담 할아버지는, 육지에 나올 때마다 군산 사람들이 차려 준 밥상을 수첩에 적어 왔어요. 은퇴하던 해 태풍에 수첩이 찢겨 20쪽이 군산 곳곳으로 흩어졌죠. "쪽마다 내가 다녀간 곳이 적혀 있었네. 그 자리에 가서 지금의 맛을 다시 적어 주게." 랜드마크에서 찢어진 쪽을 찾고, 힌트대로 맛집을 다녀와 리뷰로 그 쪽을 새로 채워 주세요.'},
+ acts:[{n:1,name:'원도심 입문',d:'수첩을 받다'},{n:2,name:'동네 원정',d:'할아버지의 젊은 날'},{n:3,name:'바다와 섬',d:'바다로 돌아가는 길'},{n:4,name:'군산 장인',d:'등대에 불을 켜다'}],
+ chapters:[
+  {id:'gs-1',act:1,seq:1,title:'수첩을 받다',lm:'군산근대역사박물관',reward:{stamp:'원도심'},
+   story:'"자네가 원정자인가. 이 수첩 첫 쪽은 박물관 앞에서 날아갔다네. 처음 군산 땅을 밟던 날, 항구 사람들이 데려간 골목 밥집이 적혀 있었지."',hint:'박물관 뒤 골목, 오래된 밥집부터'},
+  {id:'gs-2',act:1,seq:2,title:'비 오는 부둣가',lm:'진포해양테마공원',reward:{stamp:'바다'},
+   story:'"비가 오면 배가 못 나가지. 그런 날 선원들은 부둣가에 모여 뜨거운 국물을 들이켰네. 빨간 짬뽕 국물 냄새가 아직도 코끝에 있어."',hint:'배 구경 끝엔 늘 짬뽕 한 그릇'},
+  {id:'gs-3',act:1,seq:3,title:'단팥 냄새 나는 거리',lm:'구 조선은행 군산지점 · 구 군산세관',reward:{title:'빵지순례자'},
+   story:'"은행 앞을 지나면 늘 빵 굽는 냄새가 났네. 월급날이면 단팥빵 한 봉지를 사서 등대로 돌아갔지. 그 봉지가 얼마나 따뜻했는지."',hint:'은행 앞 빵 굽는 냄새를 따라가 보게'},
+  {id:'gs-4',act:1,seq:4,title:'새벽 다섯 시의 국',lm:'동국사',reward:{title:'원도심 새내기'},
+   story:'"새벽 배를 기다리며 절 아랫동네 국밥집 문 열기를 기다렸네. 혼자 앉아 먹어도 하나도 쓸쓸하지 않은 집이었지."',hint:'절 아랫동네는 새벽부터 국을 끓였지'},
+  {id:'gs-5',act:1,seq:5,title:'찢어진 지도',lm:'신흥동 일본식 가옥',reward:{frame:'원도심 테두리',coupon:true},
+   story:'"1막의 쪽들을 이어 보면 원도심 지도가 된다네. 자네가 다녀간 집들로 이 지도를 다시 그려 주게."',hint:'1막의 가게들을 지도에 이어 보게'},
+  {id:'gs-6',act:2,seq:1,title:'호수에 비친 저녁',lm:'은파호수공원 물빛다리',reward:{stamp:'호수'},coming:true,
+   story:'"젊을 적 쉬는 날이면 호수를 한 바퀴 걷고 다리 건너 저녁을 먹었네."',hint:'다리 건너 저녁을 먹었네'},
+  {id:'gs-7',act:2,seq:2,title:'젊은 날의 야식',lm:'월명공원 수시탑',reward:{title:'캠퍼스 미식가'},coming:true,
+   story:'"산을 내려와 학생들 틈에 끼어 늦은 밥을 먹었지. 싸고 푸짐한 게 최고였네."',hint:'학생들 틈에서 늦은 밥'},
+  {id:'gs-8',act:2,seq:3,title:'기차가 지나던 골목',lm:'경암동 철길마을',reward:{stamp:'골목'},coming:true,
+   story:'"기차가 지나가면 다들 빨래를 걷었지. 그 철길 옆 군것질이 그렇게 맛있었네."',hint:'철길 옆 군것질'},
+  {id:'gs-9',act:2,seq:4,title:'새 동네의 식탁',lm:'군산 3 · 1운동 100주년 기념관',reward:{title:'동네 안내자'},coming:true,
+   story:'"언덕 너머 새 동네가 생기면서 가족들이 둘러앉는 식당이 늘었네."',hint:'언덕 너머 새 동네엔 가족 밥상'},
+  {id:'gs-10',act:2,seq:5,title:'다섯 동네 한 상',lm:'초원사진관',reward:{frame:'은빛 도장판',coupon:true},coming:true,
+   story:'"사진 한 장에 다섯 동네를 담아 보게."',hint:'다섯 동네의 밥상'},
+  {id:'gs-11',act:3,seq:1,title:'항구의 새벽',lm:'해망굴 · 옛 항구 거리',reward:{stamp:'항구'},coming:true,
+   story:'"굴을 지나면 새벽 경매가 한창이었네. 경매가 끝나면 시장 식당에서 아침을 먹었지."',hint:'굴을 지나면 새벽 경매, 그다음은 아침상'},
+  {id:'gs-12',act:3,seq:2,title:'방조제를 따라',lm:'새만금방조제',reward:{title:'바닷길 탐험가'},coming:true,
+   story:'"바다 위로 길이 났다지. 그 길 끝 항구에서 갓 잡은 걸 구워 먹게."',hint:'바다 위 길 끝, 비응항'},
+  {id:'gs-13',act:3,seq:3,title:'첫 번째 섬',lm:'신시도',reward:{stamp:'섬 1'},coming:true,
+   story:'"섬에 들면 칼국수부터 먹었네. 바지락이 국물 반이었지."',hint:'섬에 들면 칼국수부터'},
+  {id:'gs-14',act:3,seq:4,title:'두 번째 섬',lm:'선유도 망주봉 · 장자도 대장봉',reward:{stamp:'섬 2'},coming:true,
+   story:'"아무도 적지 않은 섬 밥집이 있었네. 자네가 처음으로 적어 주게."',hint:'아무도 안 적은 섬 밥집'},
+  {id:'gs-15',act:3,seq:5,title:'섬에서 섬으로',lm:'고군산대교',reward:{title:'바다 한 상',coupon:true},coming:true,
+   story:'"다리가 놓여 하루에 두 섬을 건널 수 있게 됐다지."',hint:'하루에 두 섬을 건너게'},
+  {id:'gs-16',act:4,seq:1,title:'들판의 장날',lm:'구 임피역',reward:{stamp:'들판'},coming:true,
+   story:'"기차역 앞 장날이면 국수 한 그릇에 막걸리 한 잔이었네."',hint:'기차역 앞 장날 국수'},
+  {id:'gs-17',act:4,seq:2,title:'사계절 밥상',lm:'채만식문학관',reward:{title:'사계절 기록가'},coming:true,
+   story:'"계절마다 다시 와 보게. 같은 집도 맛이 달라."',hint:'계절마다 다시'},
+  {id:'gs-18',act:4,seq:3,title:'단골의 자격',lm:'군산 철새조망대',reward:{title:'단골 기록'},coming:true,
+   story:'"철새처럼 같은 곳에 돌아오는 사람이 진짜 단골이지."',hint:'같은 곳에 세 번'},
+  {id:'gs-19',act:4,seq:4,title:'길잡이의 일',lm:'금강하구 · 진포 일대',reward:{title:'군산 안내인'},coming:true,
+   story:'"이제 자네가 다른 사람에게 길을 알려 주게."',hint:'질문에 답하고 코스를 써 보게'},
+  {id:'gs-20',act:4,seq:5,title:'등대에 불을 켜다',lm:'말도 등대 방면',reward:{badge:'군산 길잡이',coupon:true},coming:true,
+   story:'"수첩이 다 찼네. 마지막 밥상은 자네가 차리게. 그리고 함께 등대에 불을 켜세."',hint:'마지막 밥상'}
+ ],
+ missions:[
+  {id:'gs-1-1',ch:'gs-1',seq:1,title:'군산 가게 리뷰 1편',howto:'군산에 있는 가게를 카카오에서 골라 리뷰를 써요.',xp:10,rule:{area:QA}},
+  {id:'gs-1-2',ch:'gs-1',seq:2,title:'원도심 가게 리뷰',howto:'월명동 · 영화동 · 장미동 · 신창동 · 중앙로 일대 가게',xp:10,rule:{area:QA,dongs:OLD}},
+  {id:'gs-1-3',ch:'gs-1',seq:3,title:'노포 리뷰',howto:'해시태그에 #노포 를 달아 오래된 가게 리뷰를 써요.',xp:10,rule:{area:QA,kw:['노포']}},
+  {id:'gs-1-4',ch:'gs-1',seq:4,fin:true,title:'마무리 · 꼼꼼한 첫 기록',howto:'메뉴 2개 이상, 본문 400자 이상인 군산 리뷰',xp:30,rule:{area:QA,min_menus:2,min_len:400}},
+  {id:'gs-2-1',ch:'gs-2',seq:1,title:'짬뽕 · 중식 리뷰',howto:'음식 종류 "중식"이나 메뉴 · 태그에 짬뽕 · 짜장',xp:10,rule:{area:QA,cats:['중식'],kw:['짬뽕','짜장','중식','중화','탕수육']}},
+  {id:'gs-2-2',ch:'gs-2',seq:2,title:'해산물 리뷰',howto:'회 · 물회 · 조개 · 아귀 · 꽃게 · 박대 등',xp:10,rule:{area:QA,kw:SEA}},
+  {id:'gs-2-3',ch:'gs-2',seq:3,title:'국물 요리 리뷰',howto:'국밥 · 탕 · 찌개 · 칼국수 같은 국물 요리 (비 오는 날 조건은 0.0.15에서)',xp:10,rule:{area:QA,cats:['국밥·탕'],kw:['국밥','찌개','전골','칼국수','짬뽕','해장','국수','매운탕']}},
+  {id:'gs-2-4',ch:'gs-2',seq:4,fin:true,title:'마무리 · 추천 5개',howto:'2장에서 인정된 내 리뷰 하나가 추천 5개 이상 받기',xp:30,rule:{from_chapter:true,min_up:5}},
+  {id:'gs-3-1',ch:'gs-3',seq:1,title:'빵집 리뷰',howto:'메뉴 · 가게 종류 · 태그에 빵 · 베이커리 · 제과',xp:10,rule:{area:QA,kw:['빵','베이커리','제과','단팥']}},
+  {id:'gs-3-2',ch:'gs-3',seq:2,title:'카페 리뷰',howto:'음식 종류 "디저트 · 카페"',xp:10,rule:{area:QA,cats:['디저트·카페'],kw:['카페','커피']}},
+  {id:'gs-3-3',ch:'gs-3',seq:3,title:'정보성 댓글 3개',howto:'다른 사람의 군산 리뷰에 30자 이상 댓글 3개',xp:10,rule:{agg:'comments',area:QA,n:3,min_len:30}},
+  {id:'gs-3-4',ch:'gs-3',seq:4,fin:true,title:'마무리 · 빵 · 카페 첫 리뷰',howto:'CIRCLE에 리뷰가 하나도 없던 빵집 · 카페의 첫 리뷰',xp:30,rule:{area:QA,first:true,cats:['디저트·카페'],kw:['빵','베이커리','카페','커피','디저트']}},
+  {id:'gs-4-1',ch:'gs-4',seq:1,title:'아침 국밥 리뷰',howto:'시간대 "아침" + 국밥 · 해장 · 탕',xp:10,rule:{area:QA,time:['아침'],cats:['국밥·탕'],kw:['국밥','해장','무국','국','탕']}},
+  {id:'gs-4-2',ch:'gs-4',seq:2,title:'혼밥 리뷰',howto:'누구와 갔나요 "혼자"',xp:10,rule:{area:QA,with:['혼자']}},
+  {id:'gs-4-3',ch:'gs-4',seq:3,title:'재방문 리뷰',howto:'내가 리뷰한 가게를 14일 이상 지나 다시 가서 리뷰',xp:15,rule:{area:QA,revisit_days:14}},
+  {id:'gs-4-4',ch:'gs-4',seq:4,fin:true,title:'마무리 · 방문 정보 다 채우기',howto:'웨이팅 · 예약 · 주차 정보를 모두 적은 군산 리뷰',xp:30,rule:{area:QA,full:true}},
+  {id:'gs-5-1',ch:'gs-5',seq:1,title:'원도심 가게 6곳',howto:'원도심에서 서로 다른 가게 6곳 리뷰 (누적)',xp:15,rule:{agg:'places',area:QA,dongs:OLD,n:6}},
+  {id:'gs-5-2',ch:'gs-5',seq:2,title:'음식 종류 4가지',howto:'군산 리뷰의 음식 종류가 4가지 이상 (누적)',xp:15,rule:{agg:'cats',area:QA,n:4}},
+  {id:'gs-5-3',ch:'gs-5',seq:3,fin:true,title:'마무리 · 1막 추천 합 20',howto:'1막에서 인정된 내 리뷰들이 받은 추천 합 20 이상',xp:30,rule:{agg:'up_sum',scope:'act',n:20}},
+  /* 2~4막: 0.0.12에서는 여행 코스용 대표 미션만 */
+  {id:'gs-6-1',ch:'gs-6',seq:1,title:'호숫가 카페 · 브런치',howto:'은파호수 주변(나운동 · 미룡동 · 개정동 · 조촌동) 카페 · 브런치',xp:10,rule:{area:QA,dongs:LAKE,cats:['디저트·카페'],kw:['카페','브런치','커피']}},
+  {id:'gs-6-2',ch:'gs-6',seq:2,title:'호숫가 저녁',howto:'은파호수 주변 저녁 · 밤 식사',xp:10,rule:{area:QA,dongs:LAKE,time:['저녁','밤']}},
+  {id:'gs-7-1',ch:'gs-7',seq:1,title:'1만 원 이하 한 끼',howto:'메뉴 가격이 1만 원 이하인 리뷰',xp:10,rule:{area:QA,price_max:10000}},
+  {id:'gs-7-2',ch:'gs-7',seq:2,title:'늦은 밤 야식',howto:'시간대 "밤" 리뷰',xp:10,rule:{area:QA,time:['밤']}},
+  {id:'gs-8-1',ch:'gs-8',seq:1,title:'분식 · 간식',howto:'음식 종류 "분식 · 야식"이나 떡볶이 · 김밥 · 호떡 · 어묵',xp:10,rule:{area:QA,cats:['분식·야식'],kw:['분식','떡볶이','김밥','간식','호떡','어묵']}},
+  {id:'gs-9-1',ch:'gs-9',seq:1,title:'가족 외식',howto:'누구와 갔나요 "가족"',xp:10,rule:{area:QA,with:['가족']}},
+  {id:'gs-11-1',ch:'gs-11',seq:1,title:'항구 아침상',howto:'시간대 "아침" + 해산물',xp:10,rule:{area:QA,time:['아침'],kw:SEA}},
+  {id:'gs-12-1',ch:'gs-12',seq:1,title:'회 · 조개구이',howto:'비응항 · 오식도동 · 고군산 쪽 해산물 가게',xp:10,rule:{area:QA,dongs:['비응도동','오식도동','옥도면'],kw:SEA}},
+  {id:'gs-13-1',ch:'gs-13',seq:1,title:'섬 칼국수 · 해물',howto:'고군산군도(옥도면) 칼국수 · 해물',xp:10,rule:{area:QA,dongs:ISLE,kw:['칼국수','해물','바지락','조개','해산물','회']}},
+  {id:'gs-14-1',ch:'gs-14',seq:1,title:'섬 가게 리뷰',howto:'고군산군도(옥도면) 가게 아무 곳',xp:10,rule:{area:QA,dongs:ISLE}},
+  {id:'gs-16-1',ch:'gs-16',seq:1,title:'읍 · 면 가게',howto:'대야 · 임피 · 옥구 · 회현 · 성산 · 나포 등 읍 · 면',xp:10,rule:{area:QA,dongs:['대야면','임피면','옥구읍','회현면','성산면','나포면','개정면','옥산면','옥서면']}}
+ ],
+ courses:[
+  {id:'c-day-walk',title:'근대 골목 한나절',days:1,move:'뚜벅이',tags:['#근대역사','#빵·카페','#노포','#혼자','#친구','#커플'],intro:'"하루만 있다고? 그럼 원도심을 걸어서 한 바퀴 돌게. 오래된 골목에 내 쪽이 세 장 있네."',stops:[[1,'gs-1-3'],[1,'gs-3-1'],[1,'gs-2-1']]},
+  {id:'c-day-car',title:'바다 드라이브',days:1,move:'차량',tags:['#바다·섬','#해산물','#친구','#커플','#가족'],intro:'"차가 있으면 바다 위 길을 달려 섬까지 가 보게. 군산에 온 사람들이 제일 많이 가는 길이지."',stops:[[1,'gs-12-1'],[1,'gs-13-1']]},
+  {id:'c-1n-walk-couple',title:'둘이서 군산',days:2,move:'뚜벅이',tags:['#커플','#빵·카페','#근대역사','#노포'],intro:'"둘이 왔으면 천천히 걷게. 첫날은 골목과 카페, 다음 날 아침은 항구에서."',stops:[[1,'gs-1-3'],[1,'gs-3-2'],[2,'gs-11-1'],[2,'gs-6-1']]},
+  {id:'c-1n-walk-solo',title:'혼자 가볍게',days:2,move:'뚜벅이',tags:['#혼자','#가성비','#야식','#노포'],intro:'"혼자면 새벽 국밥부터 늦은 야식까지, 군산 사람처럼 먹어 보게."',stops:[[1,'gs-4-1'],[1,'gs-8-1'],[1,'gs-7-2'],[2,'gs-2-1']]},
+  {id:'c-1n-car',title:'바다와 원도심',days:2,move:'차량',tags:['#바다·섬','#해산물','#근대역사','#친구','#가족'],intro:'"첫날은 원도심, 다음 날은 바다로. 군산의 두 얼굴을 다 보는 길이네."',stops:[[1,'gs-1-2'],[1,'gs-2-2'],[2,'gs-12-1'],[2,'gs-13-1']]},
+  {id:'c-2n-car-family',title:'가족 섬 여행',days:3,move:'차량',tags:['#가족','#바다·섬','#해산물'],intro:'"가족이 함께라면 섬에서 하룻밤 묵어 가게. 셋째 날엔 들판 장터도 들르고."',stops:[[1,'gs-9-1'],[1,'gs-6-2'],[2,'gs-12-1'],[2,'gs-13-1'],[2,'gs-14-1'],[3,'gs-16-1']]},
+  {id:'c-2n-walk',title:'느린 군산',days:3,move:'뚜벅이',tags:['#노포','#빵·카페','#야식','#근대역사','#혼자','#친구'],intro:'"사흘이면 걸어서도 군산을 꽤 안다네. 골목, 철길, 항구를 다 밟아 보게."',stops:[[1,'gs-1-3'],[1,'gs-3-1'],[2,'gs-4-1'],[2,'gs-8-1'],[2,'gs-7-2'],[3,'gs-11-1']]}
+ ]
+};
+const QTAGS={'일정':['#당일치기','#1박2일','#2박3일'],'이동':['#뚜벅이','#차량'],'동행':['#혼자','#친구','#커플','#가족'],'취향':['#근대역사','#바다·섬','#빵·카페','#노포','#해산물','#야식','#가성비']};
+const TIERS=[{n:'밥 한 공기',i:'🍚'},{n:'반찬 한 접시',i:'🥢'},{n:'한 상',i:'🍲'},{n:'잔칫상',i:'🎎'},{n:'수라상',i:'👑'}];
 const USERS={
  '을지로토박이':{c:'#7a4a2b',lv:'베테랑',badge:'을지로 전문가'},
  '면치기장인':{c:'#c98a3c',lv:'우수',badge:'라멘 50그릇'},
@@ -694,7 +867,7 @@ const CMT_SPECIFIC={1:[
 const CMT_POOL=['사진만 봐도 배고프네요. 저장해 둡니다.','가격까지 적어 주셔서 감사해요. 이번 주말에 가 볼게요.','웨이팅 정보 정말 도움 됩니다. 평일 저녁도 비슷한가요?','저는 여기 서비스 점수 조금 더 줄 것 같아요. 직원분들 친절했어요.','양 점수 공감합니다. 둘이 가면 하나 더 시키는 게 좋아요.','지난달에 갔을 때보다 가격이 1,000원 올랐네요.','같이 간 사람 태그 덕분에 데이트 코스 찾기 편하네요.','이런 리뷰 때문에 이 카페 들어옵니다. 추천 누르고 갑니다.'];
 
 /* ---------- 상태 · 유틸 ---------- */
-const S={board:'all',view:'list',sort:'new',w:'전체',page:1,q:'',voted:{},scrap:{},follow:{},extraCmt:{},reported:{},lastPage:'home',barClosed:false};
+const S={writeBoard:null,board:'all',view:'list',sort:'new',w:'전체',page:1,q:'',voted:{},scrap:{},follow:{},extraCmt:{},reported:{},lastPage:'home',barClosed:false};
 const $=s=>document.querySelector(s);
 /* 사회적 증거: 예시 숫자 (실서비스에서는 DB 집계값으로 교체) */
 function stat(key,min,max){return Math.round(min+rng(hstr(String(key)))()*(max-min))}
@@ -728,12 +901,12 @@ function inBoard(p,id){const b=boardOf(id);if(!b)return true;if(id==='all')retur
 
 /* ---------- 내비게이션 ---------- */
 function renderNav(cur){
-  let html='',g='';
+  let html=`<a href="#quest" class="snav-q ${cur==='quest'?'cur':''}"><span>🧭 지역 원정</span><span class="n">NEW</span></a>`,g='';
   BOARDS.forEach(b=>{if(b.g!==g){g=b.g;if(g!=='main')html+=`<h3>${g}</h3>`}
     const n=b.id==='home'?'':POSTS.filter(p=>inBoard(p,b.id)).length;
     html+=`<a href="#${b.id==='home'?'home':'b-'+b.id}" class="${cur===b.id?'cur':''}"><span>${b.name}</span><span class="n num">${n}</span></a>`});
   $('#snav').innerHTML=html;
-  $('#mnav').innerHTML=BOARDS.map(b=>`<a class="chip ${cur===b.id?'on':''}" href="#${b.id==='home'?'home':'b-'+b.id}">${b.name}</a>`).join('');
+  $('#mnav').innerHTML=`<a class="chip ${cur==='quest'?'on':''}" href="#quest">🧭 지역 원정</a>`+BOARDS.map(b=>`<a class="chip ${cur===b.id?'on':''}" href="#${b.id==='home'?'home':'b-'+b.id}">${b.name}</a>`).join('');
 }
 
 /* ---------- 메인 ---------- */
@@ -741,6 +914,66 @@ function pcard(p,ratio){const s=p.sc?avg(p.sc).toFixed(1):null;
   return `<div class="pcard"><a href="#post-${p.id}"><div class="ph"><img src="${photo(p)}" alt="${esc(p.shop?p.shop.name:p.title)} 사진" style="aspect-ratio:${ratio||'1'}">${p.w?`<span class="tag">${p.w}랑</span>`:''}</div>
   <div class="body"><div class="t">${esc(p.title)}</div>${p.shop?`<div class="meta"><span>${esc(p.shop.name)}</span><span>${esc(p.shop.area.split(' ').slice(1).join(' '))}</span></div>`:''}
   <div class="who">${av(p.au)}<span>${esc(p.au)}</span><span class="stats">${s?`<span class="score">★ ${s}</span>`:''}<span class="upc">추천 <b class="num">${p.up+(S.voted[p.id]?1:0)}</b></span></span></div></div></a><button type="button" class="pin ${S.scrap[p.id]?'on':''}" data-scrap="${p.id}" aria-label="가고 싶은 곳에 담기" aria-pressed="${!!S.scrap[p.id]}">${S.scrap[p.id]?'★':'☆'}</button></div>`}
+/* ---------- 날씨 연동 (0.0.11): Open-Meteo, API 키 없이 무료로 호출 ---------- */
+const WX_HOME={name:'군산',lat:35.9676,lng:126.7366};
+const WX_DEMO={sun:{code:0,temp:18,rain:0,label:'맑음'},rain:{code:63,temp:12,rain:2.4,label:'비'},snow:{code:73,temp:-2,rain:0,label:'눈'},hot:{code:1,temp:31,rain:0,label:'더움'},cold:{code:2,temp:-4,rain:0,label:'추움'}};
+const WX={state:'idle',now:null,place:WX_HOME.name,pos:null,demo:null};
+try{const q=new URLSearchParams(location.search).get('weather');if(q&&WX_DEMO[q])WX.demo=q}catch(e){}
+function wxDesc(c){if(c===0)return['맑음','☀️'];if(c<=3)return['구름 조금','⛅'];if(c===45||c===48)return['안개','🌫️'];
+  if(c>=51&&c<=67||c>=80&&c<=82)return['비','🌧️'];if(c>=71&&c<=77||c===85||c===86)return['눈','❄️'];if(c>=95)return['뇌우','⛈️'];return['흐림','☁️']}
+function wxMood(w){const c=w.code;
+  if(c>=51&&c<=67||c>=80&&c<=82||c>=95||w.rain>0)return 'rain';
+  if(c>=71&&c<=77||c===85||c===86)return 'snow';
+  if(w.temp>=27)return 'hot';if(w.temp<=5)return 'cold';return 'nice'}
+function postText(p){return [p.title,p.cat,p.shop&&p.shop.type,(p.tags||[]).join(' '),(p.menus||[]).map(m=>m[0]).join(' ')].join(' ')}
+function isSoup(p){const s=postText(p),main=[p.title,p.shop&&p.shop.type,(p.tags||[]).join(' ')].join(' ');
+  if(/냉면|마제|비빔|물회|콩국수|탕수육/.test(main))return false;
+  return p.cat==='국밥·탕'||/국밥|국물|탕|찌개|전골|칼국수|국수|짬뽕|라멘|우동|쌀국수|수제비|해장|순댓국|순대국/.test(s)}
+function isCool(p){return p.cat==='디저트·카페'||/냉면|냉모밀|냉소바|빙수|아이스|물회|콩국수|젤라또/.test(postText(p))}
+const WX_RULE={
+  rain:{msg:'비 오는 날엔 뜨끈한 국물이죠. 국물 요리 리뷰를 먼저 보여 드려요',test:isSoup},
+  snow:{msg:'눈 오는 날, 몸을 녹일 국물 요리 리뷰를 먼저 보여 드려요',test:isSoup},
+  cold:{msg:'쌀쌀한 날이라 따뜻한 국물 요리 리뷰를 먼저 보여 드려요',test:isSoup},
+  hot:{msg:'더운 날엔 시원한 게 당기죠. 냉면·빙수·카페 리뷰를 먼저 보여 드려요',test:isCool},
+  nice:{msg:'걷기 좋은 날이에요. 분위기 점수가 높은 집을 먼저 보여 드려요',test:p=>p.sc&&p.sc[4]>=4.2}};
+function wxPicks(test){const rev=POSTS.filter(p=>p.shop&&p.sc&&p.b!=='notice');const hit=rev.filter(test).sort((a,b)=>b.up-a.up||b.d.localeCompare(a.d));
+  return hit.slice(0,4)}
+function wxInner(){
+  const w=WX.demo?WX_DEMO[WX.demo]:WX.now;
+  const btn=`<button type="button" class="wx-me" data-wx="me">📍 내 위치 날씨</button>`;
+  let now,picks;
+  if(!w){
+    now=`<div class="wx-now"><span class="wx-ic">${WX.state==='fail'?'🍽️':'⏳'}</span><div><b>${WX.state==='fail'?'날씨를 불러오지 못했어요':'오늘 날씨를 확인하는 중이에요'}</b><p>${WX.state==='fail'?'대신 추천을 많이 받은 리뷰를 보여 드려요':'잠시만 기다려 주세요'}</p></div></div>`;
+    picks=WX.state==='fail'?POSTS.filter(p=>p.shop&&p.sc).sort((a,b)=>b.up-a.up).slice(0,4):[];
+  }else{
+    const [label,ic]=wxDesc(w.code),rule=WX_RULE[wxMood(w)];picks=wxPicks(rule.test);
+    now=`<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${esc(WX.demo?'미리 보기':WX.place)} · ${WX.demo?WX_DEMO[WX.demo].label:label} · <span class="num">${w.temp}°C</span></b>${WX.demo?'<span class="tag">가상 날씨</span>':''}<p>${rule.msg}</p></div></div>`;
+    if(!picks.length)now+=`<p class="hint">이 날씨에 맞는 리뷰가 아직 없어요. <a href="#write" style="color:var(--accent)">첫 리뷰를 남겨 주세요</a></p>`;
+  }
+  const chips=Object.entries(WX_DEMO).map(([k,v])=>`<button type="button" class="chip ${WX.demo===k?'on':''}" data-wx="${k}">${v.label}</button>`).join('');
+  return `<div class="sec-h"><h2>오늘 날씨엔 이 집</h2>${btn}</div>${now}
+  ${picks.length?`<div class="wx-grid">${picks.map(p=>pcard(p,'1')).join('')}</div>`:''}
+  <div class="chiprow wx-try"><span class="hint">다른 날씨로 바꿔 보기</span>${chips}${WX.demo?`<button type="button" class="chip" data-wx="live">실제 날씨</button>`:''}</div>`}
+function paintWx(){const el=$('#wx');if(el)el.innerHTML=wxInner()}
+async function loadWeather(force){
+  if(WX.state==='loading')return;
+  if(!force){try{const c=JSON.parse(sessionStorage.getItem('circle-wx')||'null');if(c&&Date.now()-c.at<30*60e3){WX.now=c.now;WX.place=c.place;WX.state='ok';return paintWx()}}catch(e){}}
+  WX.state='loading';paintWx();
+  const pos=WX.pos||WX_HOME;
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lng}&current=temperature_2m,precipitation,weather_code&timezone=Asia%2FSeoul`);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const c=(await r.json()).current;
+    WX.now={code:c.weather_code,temp:Math.round(c.temperature_2m),rain:c.precipitation||0};WX.place=pos.name;WX.state='ok';
+    try{sessionStorage.setItem('circle-wx',JSON.stringify({now:WX.now,place:WX.place,at:Date.now()}))}catch(e){}
+  }catch(e){WX.state='fail'}
+  paintWx()}
+function wxMyPlace(){
+  if(!navigator.geolocation){toast('이 브라우저는 위치를 알려 주지 않아요');return}
+  toast('위치를 확인하는 중이에요');
+  navigator.geolocation.getCurrentPosition(p=>{WX.pos={name:'내 위치',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};WX.demo=null;loadWeather(true)},
+    ()=>toast('위치 권한이 없어서 군산 날씨로 보여 드려요'),{timeout:8000,maximumAge:600000})}
+
 function home(){
   const best=POSTS.filter(p=>p.b!=='notice').sort((a,b)=>b.up-a.up).slice(0,5);
   const latest=POSTS.filter(p=>p.img&&p.shop).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,9);
@@ -755,6 +988,8 @@ function home(){
   <section class="intro"><div><h1>오늘 다녀온 집, 메뉴와 가격까지 남겨 두세요</h1><p>CIRCLE은 직접 다녀온 맛집을 정해진 양식으로 꼼꼼하게 기록하고, 추천을 많이 받은 글이 위로 올라가는 커뮤니티입니다.</p>
     <div class="live-line"><span class="pulse"></span><span>지금 <b id="live-writers">${LIVE.writers}</b>명이 리뷰를 쓰는 중 · 오늘 <b>${LIVE.today}</b>명이 <b>${LIVE.places}</b>곳을 기록했어요</span></div>
     <div class="ticker" id="ticker" aria-live="off">${ACTS[0]||''}</div></div><a class="btn primary" href="#write">첫 리뷰 쓰기</a></section>
+  <section id="wx" class="wx-sec">${wxInner()}</section>
+  <a class="q-banner" href="#quest"><div><b>🧭 군산 원정 「등대지기의 맛 수첩」이 열렸어요</b><p>찢어진 수첩 20쪽을 리뷰로 채우고 상차림 등급을 올려 보세요. 당일치기 · 1박 2일 코스도 있어요.</p></div><span class="btn">원정 보기</span></a>
   <section><div class="sec-h"><h2>지금 인기글</h2><a href="#b-best">인기글 전체 보기 →</a></div>
     <div class="rank">${best.map((p,i)=>`<a href="#post-${p.id}"><span class="no">${i+1}</span><img src="${photo(p)}" alt=""><div style="min-width:0"><div class="t">${p.head?`<span class="head">[${p.head}]</span>`:''}${esc(p.title)} <span class="c" style="color:var(--accent);font-size:13px">[${cmCount(p)}]</span></div><div class="meta"><span>${esc(boardOf(p.b).name)}</span><span>${esc(p.au)}</span>${p.w?`<span class="tag with">${p.w}</span>`:''}</div></div><span class="up"><b>${p.up}</b>추천</span></a>`).join('')}</div></section>
   <section><div class="sec-h"><h2>최신 리뷰</h2><a href="#b-all">전체글 →</a></div><div class="pgrid">${latest.map((p,i)=>pcard(p,ratios[i])).join('')}</div></section>
@@ -817,7 +1052,7 @@ function post(id){
   <div class="crumb"><a href="#home">CIRCLE</a><span>›</span><a href="#b-${p.b}">${esc(b.name)}</a>${p.cat?`<span>›</span><a href="#b-c-${p.cat}">${esc(p.cat)}</a>`:''}</div>
   <header class="post-h"><div class="chiprow">${p.head?`<span class="tag" style="color:var(--accent);font-weight:700">${p.head}</span>`:''}${p.ok?'<span class="tag ok">✓ 영수증 방문 인증</span>':''}${p.sponsor?'<span class="tag" style="font-weight:700">협찬 받음</span>':''}${p.w?`<span class="tag with">${p.w}랑 다녀옴</span>`:''}</div>
    <h1>${esc(p.title)}</h1>
-   <div class="author">${av(p.au)}<div class="who"><b>${esc(p.au)}</b>${u.badge?`<span class="badge">${u.badge}</span>`:''}<br><small>${u.lv} 등급 · <span class="num">${p.d.replace(/-/g,'.')}</span> · 조회 <span class="num">${p.v.toLocaleString()}</span></small></div>${p.au!==nick()?`<button class="btn follow ${S.follow[p.au]?'on':''}" type="button" data-follow="${esc(p.au)}">${S.follow[p.au]?'팔로잉':'팔로우'}</button>`:''}</div>
+   <div class="author">${av(p.au)}<div class="who"><b>${esc(p.au)}</b> ${tierBadge(TIER_OF[p.au])}${u.badge?`<span class="badge">${u.badge}</span>`:''}<br><small>${u.lv} 등급 · <span class="num">${p.d.replace(/-/g,'.')}</span> · 조회 <span class="num">${p.v.toLocaleString()}</span></small></div>${p.au!==nick()?`<button class="btn follow ${S.follow[p.au]?'on':''}" type="button" data-follow="${esc(p.au)}">${S.follow[p.au]?'팔로잉':'팔로우'}</button>`:''}</div>
    <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:6px">${reportBtn('post',p.id,p.authorId)}${isAdmin()&&!p.hidden?`<button type="button" class="link-btn" data-admhide="post-${p.id}">운영: 숨기기</button>`:''}</div></header>
   ${p.hidden?`<div class="warn-box"><span><b>숨겨진 글</b> · ${p.hidBy==='auto'?'신고가 3건 쌓여 운영진 확인 전까지 자동으로 가려졌어요.':'운영진이 운영 정책에 따라 숨겼어요.'} 지금은 글쓴이와 운영진에게만 보여요.${p.hidWhy&&p.hidBy!=='auto'?` 사유: ${esc(p.hidWhy)}`:''}</span>${isAdmin()?'<a class="btn" href="#admin">신고 처리 화면</a>':''}</div>`:''}
   ${isRev?`<section class="info-card" aria-label="방문 정보">
@@ -850,12 +1085,12 @@ function write(){
   return `<form class="page form" id="write-form" novalidate>
   <div class="board-h"><div><h1>글쓰기</h1><p>리뷰 양식을 채우면 정보 카드와 점수표가 글 위에 자동으로 붙습니다.</p></div><div class="seg" role="group" aria-label="글 종류"><button type="button" data-wtype="review" class="${W.type==='review'?'on':''}">맛집 리뷰</button><button type="button" data-wtype="free" class="${W.type==='free'?'on':''}">일반 글</button></div></div>
   ${draft?`<div class="notice-box" id="draft-box">임시저장한 글이 있어요 (<span class="num">${esc(draft.at)}</span>). <button type="button" class="btn" style="padding:3px 10px;font-size:12.5px;margin-left:6px" id="load-draft">불러오기</button></div>`:''}
-  <section class="fs"><div class="grid2"><div class="field"><label for="w-board">게시판</label><select id="w-board">${reg.map(b=>`<option value="${b.id}" ${W.type==='free'&&b.id==='free'?'selected':''}>${b.name}</option>`).join('')}</select></div>
-    ${W.type==='review'?`<div class="field"><label for="w-cat">음식 종류</label><select id="w-cat">${['한식','국밥·탕','면','분식·야식','일식','양식','디저트·카페'].map(c=>`<option>${c}</option>`).join('')}</select></div>`:`<div class="field"><label for="w-head">말머리</label><select id="w-head"><option>질문</option><option>잡담</option><option>정보</option><option>토론</option></select></div>`}</div>
+  <section class="fs"><div class="grid2"><div class="field"><label for="w-board">게시판</label><select id="w-board">${reg.map(b=>`<option value="${b.id}" ${(W.type==='free'&&b.id==='free')||(W.type==='review'&&S.writeBoard===b.id)?'selected':''}>${b.name}</option>`).join('')}</select></div>
+    ${W.type==='review'?`<div class="field"><label for="w-cat">음식 종류</label><select id="w-cat">${['한식','국밥·탕','면','중식','분식·야식','일식','양식','디저트·카페'].map(c=>`<option>${c}</option>`).join('')}</select></div>`:`<div class="field"><label for="w-head">말머리</label><select id="w-head"><option>질문</option><option>잡담</option><option>정보</option><option>토론</option></select></div>`}</div>
     <div class="field"><label for="w-title">제목</label><input type="text" id="w-title" class="title-input" placeholder="${W.type==='review'?'예) 을지로3가 40년 된 순댓국집, 새벽에 다녀왔어요':'제목을 입력하세요'}" maxlength="80"></div></section>
   ${W.type==='review'?`
   <section class="fs"><h2>어디를 다녀왔나요 <small>필수</small></h2>
-    <div class="field shop-pick"><label for="w-shop">가게 찾기 <span class="hint" id="shop-note"></span></label>${W.manualShop?manualShopHtml():W.shop?`<div class="picked">${esc(W.shop[0])} <span style="font-weight:400">· ${esc(W.shop[3]&&W.shop[3].addr||W.shop[1])}</span><button type="button" id="unpick" class="btn" style="margin-left:auto;padding:2px 10px;font-size:12px">변경</button></div>`:`<input type="text" id="w-shop" placeholder="가게 이름이나 동네로 검색 (예: 순대, 합정)" autocomplete="off"><div class="sugg" id="sugg" hidden></div>`}</div>
+    <div class="field shop-pick"><label for="w-shop">가게 찾기 <span class="hint" id="shop-note"></span></label>${W.manualShop?manualShopHtml():W.shop?`<div class="picked">${esc(W.shop[0])} <span style="font-weight:400">· ${esc(W.shop[3]&&W.shop[3].addr||W.shop[1])}</span><button type="button" id="unpick" class="btn" style="margin-left:auto;padding:2px 10px;font-size:12px">변경</button></div>`:`<input type="text" id="w-shop" placeholder="가게 이름이나 동네로 검색 (예: 순대, 합정)" autocomplete="off"><div class="sugg" id="sugg" hidden></div>`}<div id="qhint">${qHintInner()}</div></div>
     <div class="grid2"><div class="field"><label for="w-date">방문 날짜</label><input type="date" id="w-date" value="${TODAY}"></div><div class="field"><label for="w-time">시간대</label><select id="w-time">${['아침','점심','오후','저녁','밤'].map(t=>`<option ${t==='저녁'?'selected':''}>${t}</option>`).join('')}</select></div></div>
     <div class="field"><span class="lbl">누구와 갔나요</span><div class="chiprow">${['혼자','연인','친구','가족','회식'].map(w=>`<button type="button" class="chip ${W.w===w?'on':''}" data-ww="${w}">${w}</button>`).join('')}</div></div></section>
   <section class="fs"><h2>먹은 메뉴와 가격</h2><div id="menu-rows" style="display:flex;flex-direction:column;gap:8px">${W.menus.map((m,i)=>`<div class="mrow"><input type="text" id="m-n-${i}" placeholder="메뉴 이름" value="${esc(m[0])}" aria-label="메뉴 이름"><input type="number" id="m-p-${i}" placeholder="가격(원)" value="${esc(m[1])}" aria-label="가격"><input type="text" class="note" id="m-t-${i}" placeholder="한 줄 평" value="${esc(m[2])}" aria-label="한 줄 평"><button type="button" class="x" data-mdel="${i}" aria-label="메뉴 삭제">×</button></div>`).join('')}</div>
@@ -913,7 +1148,7 @@ async function sb(path,{method='GET',body,auth=false,prefer}={}){
   return data;
 }
 /* 세션(JWT) 보관과 갱신: 만료 1분 전일 때만 새로 받음 (주기적 요청 없음) */
-function saveSession(s){if(s&&!s.expires_at&&s.expires_in)s.expires_at=Math.floor(Date.now()/1000)+s.expires_in;AUTH.session=s;demoSave(SESSION_KEY,s);setUser(s&&s.user?profileFrom(s.user):null)}
+function saveSession(s){Q.state='idle';Q.d=null;Q.err='';if(s&&!s.expires_at&&s.expires_in)s.expires_at=Math.floor(Date.now()/1000)+s.expires_in;AUTH.session=s;demoSave(SESSION_KEY,s);setUser(s&&s.user?profileFrom(s.user):null)}
 async function freshToken(){
   const s=AUTH.session;if(!s)return null;
   if(s.expires_at*1000-Date.now()>60000)return s.access_token;
@@ -1095,8 +1330,10 @@ function searchShops(q){
 }
 const manualShopHtml=()=>`<div class="manual-shop"><div class="field"><label for="w-sname">가게 이름</label><input type="text" id="w-sname" maxlength="40" value="${esc(W.shop?W.shop[0]:'')}"></div><div class="field"><label for="w-stype">종류</label><input type="text" id="w-stype" maxlength="20" placeholder="예) 순댓국, 라멘"></div><div class="field wide"><label for="w-saddr">주소 <span class="hint">도로명 주소를 적으면 글에 지도와 지도앱 버튼이 붙어요</span></label><input type="text" id="w-saddr" maxlength="100" placeholder="예) 전북 군산시 대학로 558"></div></div><button type="button" id="unpick" class="btn" style="align-self:flex-start;padding:4px 12px;font-size:12.5px">다시 검색하기</button>`;
 function afterRender(h){
+  if($('#wx')&&WX.state==='idle')loadWeather();
   if(h.startsWith('post-'))drawPostMap();
-  else if(h==='write')kakaoReady().then(k=>{const n=$('#shop-note');if(n)n.textContent=k?'카카오에서 실제 가게를 검색해요':'예시 가게만 검색돼요. 목록에 없으면 직접 입력할 수 있어요'});
+  else if(h==='write'){if(AUTH.user&&Q.state==='idle')loadQuest().then(paintQHint)}
+  if(h==='write')kakaoReady().then(k=>{const n=$('#shop-note');if(n)n.textContent=k?'카카오에서 실제 가게를 검색해요':'예시 가게만 검색돼요. 목록에 없으면 직접 입력할 수 있어요'});
 }
 
 /* ---------- 0.0.7 운영: 내 등급·제재 상태 ---------- */
@@ -1142,7 +1379,7 @@ async function loadAdmin(){
   catch(e){ADM.err=koErr(e.message)}
   ADM.loading=false;if(location.hash==='#admin')render();
 }
-const ACT={auto_hide:'자동 숨김',hide:'숨김',restore:'숨김 해제·신고 기각',warn:'경고',suspend_7d:'7일 정지',ban:'영구 정지',unban:'정지 해제'};
+const ACT={quest_skip:'원정 확인 건너뛰기',auto_hide:'자동 숨김',hide:'숨김',restore:'숨김 해제·신고 기각',warn:'경고',suspend_7d:'7일 정지',ban:'영구 정지',unban:'정지 해제'};
 function userState(u){if(!u||!u.banned_until)return '';if(u.banned_until==='infinity')return '영구 정지';
   return new Date(u.banned_until)>Date.now()?kst(u.banned_until).slice(5).replace('-','.')+'까지 정지':''}
 function admCard(x){
@@ -1174,7 +1411,7 @@ function adminPage(){
   else body=(ADM.log.length?`<div class="simple adm-log">${ADM.log.map(l=>`<div><span class="num">${kst(l.created_at).slice(5).replace('-','.')}</span><b>${esc(l.actor_nick)}</b><span><span class="tag ${/hide|ban|suspend|warn/.test(l.action)&&l.action!=='unban'?'red':''}">${ACT[l.action]||esc(l.action)}</span> ${l.target_type==='user'?'회원':l.target_type==='post'?'글':'댓글'} “${esc(l.target_label||l.target_id)}”${l.reason?` · ${esc(l.reason)}`:''}</span></div>`).join('')}</div>`:`<div class="empty">아직 기록이 없어요.</div>`)
     +'<p class="hint">관리 기록은 관리자도 고치거나 지울 수 없어요. DB 보안 규칙이 넣기·고치기·지우기를 모두 막아 둡니다.</p>';
   return `<div class="page">
-  <div class="board-h"><div><h1>운영 관리</h1><p>신고 처리, 숨김, 회원 제재. 모든 처리는 사유와 함께 관리 기록에 남아요.</p></div><button class="btn" type="button" id="adm-reload">새로고침</button></div>
+  <div class="board-h"><div><h1>운영 관리</h1><p>신고 처리, 숨김, 회원 제재. 모든 처리는 사유와 함께 관리 기록에 남아요.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-qskip title="발표 시연용: 모든 회원의 확인 중 미션을 바로 확정">원정 확인 기간 건너뛰기</button><button class="btn" type="button" id="adm-reload">새로고침</button></div></div>
   <div class="adm-stats"><div><b>${pend.length}</b><span>처리 대기 신고</span></div><div><b>${hid.length}</b><span>숨김 중인 글·댓글</span></div><div><b>${banned.length}</b><span>정지 중인 회원</span></div><div><b>${today}</b><span>오늘 처리</span></div></div>
   <div class="chiprow" role="tablist">${tabs.map(([k,n,c])=>`<button type="button" role="tab" aria-selected="${ADM.tab===k}" class="chip ${ADM.tab===k?'on':''}" data-admtab="${k}">${n} <span class="num">${c}</span></button>`).join('')}</div>
   <div style="display:flex;flex-direction:column;gap:10px">${body}</div></div>`;
@@ -1289,6 +1526,7 @@ function mePage(){
     <button class="btn" type="button" id="logout" style="margin-left:auto">로그아웃</button></section>
   <div class="notice-box">${modeNote()}</div>
   ${accountBox()}
+  ${meQuest()}
   ${(()=>{const w=POSTS.filter(p=>S.scrap[p.id]);return `<section><div class="sec-h"><h2>가고 싶은 곳 <span class="num" style="color:var(--accent)">${w.length}</span></h2></div>${w.length?`<div class="same">${w.map(x=>`<a href="#post-${x.id}"><img src="${photo(x)}" alt=""><div><b>${esc(x.shop?x.shop.name:x.title)}</b><span class="meta">${x.shop?esc(x.shop.area.split(' ').slice(1).join(' ')):''}</span></div></a>`).join('')}</div>`:`<div class="hint">리뷰나 사진 카드의 ☆를 눌러 가고 싶은 곳을 담아 보세요.</div>`}</section>`})()}
   <section><div class="sec-h"><h2>내가 쓴 글 <span class="num" style="color:var(--accent)">${mine.length}</span></h2><a href="#write">리뷰 쓰기 →</a></div>
   ${mine.length?`<div class="simple">${mine.map(p=>`<a href="#post-${p.id}"><span>${p.hidden?'<span class="tag red">숨김</span> ':''}<span class="head">[${p.head}]</span>${esc(p.title)}</span><span class="meta num">${ddate(p.d)}</span></a>`).join('')}</div>`:`<div class="empty" style="border:1px dashed var(--line);border-radius:var(--r)">아직 쓴 글이 없어요. 최근에 다녀온 집부터 남겨 보세요.<br><br><a class="btn primary" href="#write">첫 리뷰 쓰기</a></div>`}</section>
@@ -1303,10 +1541,135 @@ function renderAuthUI(){
   else if(bar)bar.hidden=true;
   document.body.classList.toggle('has-bar',show);
   $('#auth-slot').innerHTML=u?`${isAdmin()?'<a class="btn" href="#admin">관리</a>':''}<a href="#me" class="me-link" aria-label="내 정보">${av(u.nickname)}</a>`:`<a class="btn" href="#login">로그인</a>`;
-  $('#me-box').innerHTML=u?`<a class="me" href="#me">${av(u.nickname)}<div><b>${esc(u.nickname)}</b> <span class="lv">· ${user(u.nickname).lv} 등급</span><br><small>내 글 ${POSTS.filter(p=>p.au===u.nickname).length} · 내 정보 보기</small></div></a>`
+  $('#me-box').innerHTML=u?`<a class="me" href="#me">${av(u.nickname)}<div><b>${esc(u.nickname)}</b> ${TIER_OF[u.nickname]?tierBadge(TIER_OF[u.nickname])||'<span class="tier">🍚 밥 한 공기</span>':`<span class="lv">· ${user(u.nickname).lv} 등급</span>`}<br><small>내 글 ${POSTS.filter(p=>p.au===u.nickname).length} · 내 정보 보기</small></div></a>`
    :`<div class="me" style="flex-direction:column;align-items:stretch;gap:8px"><small style="color:var(--ink-soft)">로그인하면 리뷰를 쓰고 추천할 수 있어요.</small><div style="display:flex;gap:6px"><a class="btn" href="#login" style="flex:1">로그인</a><a class="btn" href="#signup" style="flex:1">회원가입</a></div></div>`;
   $('#mode-text').textContent=AUTH.mode==='supabase'?(AUTH.dbOk?'Supabase 연결됨 · 글·댓글·추천·신고·가입이 실제 DB에 저장됩니다 (활동 숫자는 아직 예시)':'Supabase 연결 실패 · 저장해 둔 글이나 예시 글을 보여 주는 중'):'CIRCLE 커뮤니티 프로토타입 · 데모 모드라 회원 정보는 이 브라우저에만 저장되고, 글과 사진은 예시입니다';
 }
+
+
+/* ---------- 0.0.12 지역 원정 「등대지기의 맛 수첩」 ----------
+   판정은 Supabase 함수(quest_sync)가 서버에서 하고, 화면은 결과(내 진행 상황)만 그림.
+   QUEST(장 · 미션 · 코스 내용)는 0.0.12 SQL에 넣은 데이터와 같음. */
+const Q={state:'idle',d:null,err:'',tags:{},busy:false};
+const TIER_OF={};
+const qm=id=>QUEST.missions.find(m=>m.id===id);
+const qc=id=>QUEST.chapters.find(c=>c.id===id);
+const qMissions=ch=>QUEST.missions.filter(m=>m.ch===ch).sort((a,b)=>a.seq-b.seq);
+function qProg(id){const d=Q.d;if(!d)return null;const g=d.progress.find(x=>x.m===id);return g&&g.s!=='revoked'?g:(g||null)}
+const qDone=id=>{const g=qProg(id);return !!(g&&g.s!=='revoked')};
+const qChDone=(ch,conf)=>{const ms=qMissions(ch);return ms.length>0&&ms.every(m=>{const g=qProg(m.id);return g&&g.s!=='revoked'&&(!conf||g.s==='confirmed')})};
+function qChOpen(c){if(c.coming)return false;
+  if(c.act>1&&QUEST.chapters.some(x=>x.act===c.act-1&&!qChDone(x.id)))return false;
+  if(c.seq===5&&QUEST.chapters.some(x=>x.act===c.act&&x.seq<5&&!qChDone(x.id)))return false;return true}
+const qRun=()=>Q.d&&Q.d.runs.find(r=>r.status==='running');
+const qCourse=id=>QUEST.courses.find(c=>c.id===id);
+const tierIdx=t=>Math.max(0,TIERS.findIndex(x=>x.n===t));
+const tierBadge=t=>t&&t!=='밥 한 공기'?`<span class="tier" title="상차림 등급">${TIERS[tierIdx(t)].i} ${esc(t)}</span>`:'';
+const NEXT=[[50,'반찬 한 접시','장 1개 완료'],[150,'한 상','1막(1~5장) 완료'],[350,'잔칫상','10장 완료'],[1000,'수라상','20장 정복 + 다른 지역 5장']];
+async function loadQuest(){
+  if(AUTH.mode!=='supabase'){Q.state='done';Q.err='demo';return null}
+  if(!AUTH.user){Q.state='done';Q.err='login';return null}
+  Q.state='loading';
+  try{Q.d=await rpc('quest_sync');Q.err='';Q.state='done';TIER_OF[nick()]=Q.d.tier;return Q.d}
+  catch(e){Q.state='done';Q.err=/quest_sync|function|schema cache|404/i.test(e.message+e.status)?'sql':koErr(e.message);return null}
+}
+async function loadTiers(){if(!DB_ON)return;try{(await sb('/rest/v1/rpc/quest_tiers',{method:'POST',body:{}})).forEach(r=>TIER_OF[r.nickname]=r.tier)}catch(e){}}
+function qRefresh(){const h=location.hash.slice(1);if(h.startsWith('quest')||h==='me')render();else if(h==='write')paintQHint()}
+/* 리뷰가 원정에서 인정되지 않는 이유 (서버 quest_post_ok 와 같은 기준) */
+function qWhyNot(p){const len=(p.body||[]).join('').length;
+  return p.sponsor?'협찬 리뷰는 원정 미션에서 빠져요':(p.sc||[]).filter(Boolean).length<6?'점수 6개를 모두 매겨야 해요':!(p.menus||[]).length?'메뉴를 1개 이상 적어야 해요':len<200?`본문이 ${len}자예요. 200자 이상이어야 원정 미션으로 인정돼요`:''}
+async function questAfterPost(p){if(AUTH.mode!=='supabase'||!AUTH.user)return;const d=await loadQuest();
+  const gs=p&&p.shop&&((p.shop.area||'')+' '+(p.shop.addr||'')).includes(QA),why=p?qWhyNot(p):'';
+  if(d&&d.new>0)setTimeout(()=>toast(`🧭 군산 원정 미션 ${d.new}개를 깼어요! 3일 확인 뒤 확정돼요`),2400);
+  else if(d&&gs&&why)setTimeout(()=>toast('🧭 '+why+''),2400)}
+const qNote=()=>Q.err==='demo'?'<div class="notice-box">데모 모드라 원정 진행이 저장되지 않아요. 장과 미션 내용만 둘러볼 수 있어요.</div>'
+ :Q.err==='login'?'<div class="notice-box">로그인하면 리뷰를 쓸 때마다 미션이 자동으로 확인되고 진행이 저장돼요. <a class="btn" style="padding:3px 12px;font-size:12.5px;margin-left:6px" href="#login">로그인</a></div>'
+ :Q.err==='sql'?'<div class="warn-box"><span>원정 기능을 쓰려면 Supabase SQL Editor에서 <b>circle-ver.0.0.12.sql</b>을 실행해 주세요. 지금은 내용만 보여 드려요.</span></div>'
+ :Q.err?`<div class="warn-box"><span>${esc(Q.err)}</span></div>`:'';
+function qStatus(m){const g=qProg(m.id);
+  if(g&&g.s==='confirmed')return '<span class="qs ok">완료</span>';
+  if(g&&g.s==='pending'){const left=Math.max(0,Math.ceil((new Date(g.until)-Date.now())/864e5));return `<span class="qs wait">확인 중 · D-${left}</span>`}
+  if(g&&g.s==='revoked')return `<span class="qs bad" title="${esc(g.why||'')}">취소됨</span>`;
+  return '<span class="qs">아직</span>'}
+function questHead(){
+  const d=Q.d,xp=d?d.xp:0,t=d?d.tier:'밥 한 공기',i=tierIdx(t),nx=NEXT[i];
+  const done=QUEST.chapters.filter(c=>qChDone(c.id,true)).length,wait=d?d.progress.filter(g=>g.s==='pending').length:0;
+  const pct=nx?Math.min(100,Math.round(xp/nx[0]*100)):100;
+  return `<section class="q-hero"><div class="q-hero-t"><p class="q-kicker">전북 · 군산 원정</p><h1>${esc(QUEST.region.title)}</h1><p>${esc(QUEST.region.intro)}</p></div>
+   <div class="q-me"><div class="q-tier"><span class="q-ti">${TIERS[i].i}</span><div><small>상차림 등급</small><b>${esc(t)}</b></div></div>
+    <div class="q-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+    <small class="num">${xp}점${nx?` · 다음 "${nx[1]}"까지 ${Math.max(0,nx[0]-xp)}점 + ${nx[2]}`:''}</small>
+    <div class="q-stats"><span>채운 쪽 <b class="num">${done}</b>/20</span><span>확인 중 <b class="num">${wait}</b></span></div></div></section>`}
+function questTabs(cur){return `<div class="seg q-tabs" role="tablist"><a href="#quest" role="tab" class="${cur==='book'?'on':''}" aria-selected="${cur==='book'}">본편 · 20장</a><a href="#quest-course" role="tab" class="${cur==='course'?'on':''}" aria-selected="${cur==='course'}">여행 코스 고르기</a></div>`}
+function questPage(){
+  if(Q.state==='idle'){loadQuest().then(qRefresh)}
+  const run=qRun();
+  return `<div class="page">${questHead()}${qNote()}
+  ${run?qRunBox(run):''}
+  ${questTabs('book')}
+  ${QUEST.acts.map(a=>`<section><div class="sec-h"><h2>${a.n}막 · ${esc(a.name)} <small>${esc(a.d)}</small></h2>${a.n>1?`<small>${a.n}막은 0.0.13에서 열려요 · 일부 장은 여행 코스로 지금 갈 수 있어요</small>`:''}</div>
+   <div class="q-grid">${QUEST.chapters.filter(c=>c.act===a.n).map(c=>{const ms=qMissions(c.id),n=ms.filter(m=>qDone(m.id)).length,open=qChOpen(c),done=qChDone(c.id),conf=qChDone(c.id,true);
+     const st=conf?`<span class="q-stamp">${esc(c.reward.stamp||c.reward.title||c.reward.badge||c.reward.frame||'완료')}</span>`:done?'<span class="qs wait">확인 중</span>':c.coming?'<span class="qs">준비 중</span>':open?`<span class="qs on">${n}/${ms.length}</span>`:'<span class="qs">🔒 잠김</span>';
+     const no=(c.act-1)*5+c.seq;
+     return `<a class="q-ch ${open||done?'':'locked'} ${conf?'done':''} ${c.seq===5?'fin':''}" href="#quest-${c.id}"><span class="q-no num">${no}장</span><b>${esc(c.title)}</b><small>📍 ${esc(c.lm)}</small>${st}</a>`}).join('')}</div></section>`).join('')}
+  <div class="notice-box">미션은 <b>조건에 맞는 리뷰</b>로 깨요. 점수 6개 · 메뉴 1개 이상 · 본문 200자 이상인 리뷰만 인정되고, 협찬 리뷰는 빠져요. 리뷰 1편은 미션 2개까지, 깬 미션은 3일 동안 "확인 중"이었다가 신고 · 숨김이 없으면 확정돼요.</div>
+  </div>`}
+function chapterPage(id){
+  const c=qc(id);if(!c)return `<div class="empty">없는 장이에요. <a href="#quest">원정 지도로</a></div>`;
+  if(Q.state==='idle'){loadQuest().then(qRefresh)}
+  const ms=qMissions(id),open=qChOpen(c),no=(c.act-1)*5+c.seq,run=qRun(),rc=run&&qCourse(run.course);
+  const inRun=rc?ms.filter(m=>rc.stops.some(s=>s[1]===m.id)).map(m=>m.id):[];
+  const used=[...new Set(ms.map(m=>qProg(m.id)).filter(g=>g&&g.s!=='revoked'&&g.post).map(g=>g.post))].map(findPost).filter(Boolean);
+  const rw=c.reward,rwt=[rw.stamp&&`도장 "${rw.stamp}"`,rw.title&&`칭호 "${rw.title}"`,rw.frame&&esc(rw.frame),rw.badge&&`배지 "${rw.badge}"`,rw.coupon&&'제휴 식당 쿠폰 (0.0.14부터)'].filter(Boolean).join(' · ');
+  return `<div class="page">
+  <div class="crumb"><a href="#quest">군산 원정</a><span>›</span><span>${c.act}막</span><span>›</span><span>${no}장</span></div>
+  <section class="q-page"><p class="q-kicker">수첩 ${no}쪽 · ${c.act}막 ${esc(QUEST.acts[c.act-1].name)}</p><h1>${esc(c.title)}</h1>
+   <blockquote>${esc(c.story)}</blockquote>
+   <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)} <small class="hint">(랜드마크 체크인은 0.0.14에서)</small></dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
+   ${used.length?`<div class="q-filled"><small>이 쪽에 채운 내 기록</small>${used.map(p=>`<a href="#post-${p.id}">“${esc(p.title)}”</a>`).join('')}</div>`:''}</section>
+  ${qNote()}
+  ${!open&&!inRun.length?`<div class="notice-box">${c.coming?'본편에서는 아직 준비 중인 장이에요. 이 장의 미션 일부는 <a href="#quest-course"><b>여행 코스</b></a>로 지금 깰 수 있어요.':c.seq===5?'같은 막의 1~4장을 다 깨면 열려요.':'앞 막을 다 깨면 열려요.'}</div>`:''}
+  <section><div class="sec-h"><h2>미션 <small>${ms.filter(m=>qDone(m.id)).length}/${ms.length}</small></h2>${AUTH.user&&(open||inRun.length)?'<a href="#write" data-qwrite>이 장 리뷰 쓰기 →</a>':''}</div>
+   <div class="q-ms">${ms.map(m=>{const g=qProg(m.id),p=g&&g.post&&g.s!=='revoked'?findPost(g.post):null;
+     const lockF=m.fin&&ms.some(x=>!x.fin&&!qDone(x.id))&&!qDone(m.id);
+     return `<div class="q-m ${m.fin?'fin':''}"><div><b>${m.fin?'★ ':''}${esc(m.title)}</b> <span class="num hint">+${m.xp}점</span>${inRun.includes(m.id)?' <span class="tag with">진행 중 코스</span>':''}<p>${esc(m.howto)}</p>${lockF?'<p class="hint">다른 미션을 다 깨면 열려요</p>':''}${p?`<p class="hint">인정된 리뷰: <a href="#post-${p.id}">${esc(p.title)}</a></p>`:''}${g&&g.s==='revoked'&&g.why?`<p class="hint bad">${esc(g.why)}</p>`:''}</div>${qStatus(m)}</div>`}).join('')}</div></section>
+  <a class="btn" href="#quest" style="align-self:flex-start">← 원정 지도</a></div>`}
+/* 여행 코스: 일정 · 이동(필수)으로 거르고, 동행 · 취향 태그가 겹치는 수로 순서를 정함 */
+const DAYS={'#당일치기':1,'#1박2일':2,'#2박3일':3},DAYN=['','당일치기','1박 2일','2박 3일'];
+function qCourses(){const t=Q.tags,day=DAYS[t['일정']],mv=(t['이동']||'').slice(1);
+  const want=[t['동행'],...(t['취향']||[])].filter(Boolean);
+  return QUEST.courses.filter(c=>(!day||c.days===day)&&(!mv||c.move===mv)).map(c=>({c,hit:want.filter(w=>c.tags.includes(w)).length})).sort((a,b)=>b.hit-a.hit||a.c.days-b.c.days)}
+function qRunBox(run){const c=qCourse(run.course);if(!c)return '';const n=c.stops.filter(s=>qDone(s[1])).length;
+  return `<section class="q-run"><div><small>진행 중인 여행 코스 · <span class="num">${kst(run.start).slice(5).replace('-','.')}</span> 시작</small><b>${esc(c.title)}</b> <span class="num">${n}/${c.stops.length}</span></div><a class="btn" href="#quest-course">코스 보기</a></section>`}
+function coursePage(){
+  if(Q.state==='idle'){loadQuest().then(qRefresh)}
+  const t=Q.tags,run=qRun(),list=qCourses(),ready=t['일정']&&t['이동'];
+  const chip=(g,v,multi)=>{const on=multi?(t[g]||[]).includes(v):t[g]===v;return `<button type="button" class="chip ${on?'on':''}" data-qtag="${g}|${v}" aria-pressed="${on}">${esc(v)}</button>`};
+  const doneRuns=Q.d?Q.d.runs.filter(r=>r.status==='done').map(r=>r.course):[];
+  const card=({c,hit})=>{const running=run&&run.course===c.id;
+    return `<article class="q-course ${running?'on':''}"><div class="q-ct"><div><b>${esc(c.title)}</b><div class="chiprow"><span class="tag with">${DAYN[c.days]}</span><span class="tag">${esc(c.move)}</span>${c.tags.map(x=>`<span class="tag ${(t['취향']||[]).includes(x)||t['동행']===x?'ok':''}">${esc(x)}</span>`).join('')}</div></div>${hit?`<span class="qs on">태그 ${hit}개 맞음</span>`:''}</div>
+     <p class="q-intro">${esc(c.intro)}</p>
+     <ol class="q-stops">${c.stops.map(([day,mid])=>{const m=qm(mid),ch=qc(m.ch);return `<li><span class="num">${day}일차</span><div><b>📍 ${esc(ch.lm)}</b> → ${esc(m.title)}<small>${esc(m.howto)}</small></div>${running||qDone(mid)?qStatus(m):''}</li>`}).join('')}</ol>
+     <div class="q-cf">${doneRuns.includes(c.id)?'<span class="qs ok">완주한 코스</span>':''}${running?'<button type="button" class="btn" data-qstop>코스 그만두기</button><a class="btn primary" href="#write" data-qwrite>리뷰 쓰기</a>':`<button type="button" class="btn primary" data-qstart="${c.id}">${run?'이 코스로 바꾸기':'이 코스 시작'}</button>`}</div></article>`};
+  return `<div class="page">${questHead()}${qNote()}${questTabs('course')}
+  <section class="q-pick"><p class="q-intro">"길게 머물 사람에겐 수첩 전체를, 잠깐 들르는 사람에겐 짧은 길을 알려 주지." 일정과 취향을 고르면 맞는 길을 건네줄게요. 코스에서 채운 쪽은 본편에도 그대로 인정돼요.</p>
+   ${Object.entries(QTAGS).map(([g,vs])=>`<div class="q-tg"><span class="lbl">${g}${g==='일정'||g==='이동'?' <small>필수</small>':g==='취향'?' <small>3개까지</small>':' <small>선택</small>'}</span><div class="chiprow">${vs.map(v=>chip(g,v,g==='취향')).join('')}</div></div>`).join('')}</section>
+  ${run&&qCourse(run.course)?`<section><div class="sec-h"><h2>진행 중인 코스</h2></div>${card({c:qCourse(run.course),hit:0})}</section>`:''}
+  ${(()=>{const rest=list.filter(x=>!run||x.c.id!==run.course);return `<section><div class="sec-h"><h2>${ready?'나에게 맞는 코스':'코스 전체'} <small class="num">${rest.length}개</small></h2>${ready?'':'<small>일정 · 이동을 고르면 맞는 코스만 보여요</small>'}</div>
+   <div class="q-courses">${rest.map(card).join('')||`<div class="empty">${list.length?'진행 중인 코스 말고는 맞는 코스가 없어요':'맞는 코스가 없어요'}</div>`}</div></section>`})()}
+  <div class="notice-box">코스를 시작한 뒤 쓴 리뷰만 코스 미션으로 인정돼요. 일정 시간 제한과 랜드마크 체크인 · 쿠폰은 0.0.14에서 붙어요. 동행 태그에 따라 미션 문구가 바뀌는 기능도 다음 단계예요.</div></div>`}
+/* 글쓰기: 고른 가게로 도전할 수 있는 미션 안내 (주소 조건만 미리 봄, 실제 판정은 등록 뒤 서버에서) */
+function qOpenFor(m){const c=qc(m.ch),run=qRun(),rc=run&&qCourse(run.course);
+  return !qDone(m.id)&&!m.rule.agg&&!m.fin&&(qChOpen(c)||(rc&&rc.stops.some(s=>s[1]===m.id)))}
+function qHintInner(){if(W.type!=='review'||!W.shop)return '';
+  const place=(W.shop[1]||'')+' '+((W.shop[3]&&W.shop[3].addr)||'');if(!place.includes(QA))return '';
+  if(!Q.d)return `<div class="q-hint"><b>🧭 군산 가게네요!</b> 이 리뷰로 <a href="#quest">군산 원정</a> 미션을 깰 수 있어요.${Q.err==='sql'?' (0.0.12 SQL 실행 필요)':''}</div>`;
+  const ms=QUEST.missions.filter(m=>qOpenFor(m)&&(!m.rule.dongs||m.rule.dongs.some(d=>place.includes(d)))).slice(0,6);
+  if(!ms.length)return '';
+  return `<div class="q-hint"><b>🧭 이 가게로 도전할 수 있는 군산 원정 미션</b><ul>${ms.map(m=>`<li><b>${esc(qc(m.ch).title)}</b> · ${esc(m.title)} <small>${esc(m.howto)}</small></li>`).join('')}</ul><small>점수 6개 · 메뉴 1개 이상 · 본문 200자 이상이어야 인정돼요. 등록하면 자동으로 확인해요.</small></div>`}
+function paintQHint(){const el=$('#qhint');if(el)el.innerHTML=qHintInner()}
+function meQuest(){const d=Q.d;if(!d)return '';const stamps=QUEST.chapters.filter(c=>qChDone(c.id,true));
+  return `<section><div class="sec-h"><h2>군산 원정</h2><a href="#quest">원정 지도 →</a></div><div class="q-mebox">${tierBadge(d.tier)||'<span class="tier">🍚 밥 한 공기</span>'}<span class="num">${d.xp}점</span><span>채운 쪽 <b class="num">${stamps.length}</b>/20</span>${stamps.map(c=>`<span class="q-stamp sm">${esc(c.reward.stamp||c.reward.title||c.reward.frame||c.reward.badge)}</span>`).join('')}</div></section>`}
 
 /* ---------- 라우팅 ---------- */
 function route(){
@@ -1322,6 +1685,9 @@ function route(){
   else if(h==='admin'){cur='';html=adminPage()}
   else if(h==='me'){cur='';html=mePage()}
   else if(h==='search'){cur='';S.board='search';html=board()}
+  else if(h==='quest'){cur='quest';html=questPage()}
+  else if(h==='quest-course'){cur='quest';html=coursePage()}
+  else if(h.startsWith('quest-')){cur='quest';html=chapterPage(h.slice(6))}
   else html=home();
   renderNav(cur);renderAuthUI();$('#app').innerHTML=html;afterRender(h);
 }
@@ -1330,10 +1696,18 @@ function go(h){if(location.hash==='#'+h)route();else location.hash=h;window.scro
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 /* ---------- 이벤트 ---------- */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-qwrite]');if(a){S.writeBoard='jeonbuk';W.type='review'}},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr.row');if(!t)return;
   const d=t.dataset;
+  if(d.qtag!=null){const [g,v]=d.qtag.split('|');if(g==='취향'){const a=Q.tags[g]||[];Q.tags[g]=a.includes(v)?a.filter(x=>x!==v):a.length>=3?(toast('취향은 3개까지 고를 수 있어요'),a):[...a,v]}else Q.tags[g]=Q.tags[g]===v?null:v;render();return}
+  if(d.qstart!=null||d.qstop!=null){if(needLogin('코스를 시작하려면 로그인해 주세요.'))return;if(Q.err==='sql'||Q.err==='demo'){toast(Q.err==='sql'?'먼저 0.0.12 SQL을 실행해 주세요':'데모 모드에서는 코스를 저장할 수 없어요');return}
+    if(Q.busy)return;Q.busy=true;t.disabled=true;
+    (d.qstart!=null?rpc('quest_start_course',{p_course:d.qstart}):rpc('quest_stop_course')).then(r=>{Q.d=r;Q.busy=false;render();window.scrollTo(0,0);toast(d.qstart!=null?(r.new?`코스를 시작했어요. 미션 ${r.new}개를 바로 깼어요`:'코스를 시작했어요. 이제 쓰는 리뷰가 코스 미션으로 확인돼요'):'코스를 그만뒀어요. 채운 쪽은 그대로 남아요')})
+      .catch(err=>{Q.busy=false;t.disabled=false;toast(koErr(err.message))});return}
+  if(d.qskip!=null){t.disabled=true;rpc('quest_admin_skip').then(n=>{toast(`확인 중이던 미션 ${n}개를 확정 처리했어요`);Q.state='idle';ADM.loaded=false;render()}).catch(err=>{t.disabled=false;toast(koErr(err.message))});return}
   if(t.matches('tr.row')){if(!e.target.closest('a'))go('post-'+d.go);return}
+  if(d.wx){if(d.wx==='me')wxMyPlace();else{WX.demo=d.wx==='live'?null:d.wx;if(!WX.demo&&WX.state!=='ok')loadWeather(true);paintWx()}return}
   if(d.view){S.view=d.view;render()}
   else if(d.sort){S.sort=d.sort;render()}
   else if(d.with){S.w=d.with;render()}
@@ -1458,7 +1832,7 @@ document.addEventListener('submit',e=>{
         W.shop=[n,areaOf(a)||'주소 미입력',ty||'음식점',{addr:a}]}
       if(!W.shop){err.textContent='다녀온 가게를 검색해서 골라 주세요.';$('#w-shop')&&$('#w-shop').focus();return}
       if(W.sc.some(v=>!v)){err.textContent='여섯 항목 점수를 모두 매겨 주세요.';return}
-      const imgByCat={'한식':'bibimbap','국밥·탕':'gukbap','면':'ramen','분식·야식':'tteokbokki','일식':'sushi','양식':'pasta','디저트·카페':'cake'};
+      const imgByCat={'한식':'bibimbap','국밥·탕':'gukbap','면':'ramen','중식':'ramen','분식·야식':'tteokbokki','일식':'sushi','양식':'pasta','디저트·카페':'cake'};
       const cat=$('#w-cat').value;
       Object.assign(p,{cat,head:'후기',img:imgByCat[cat],seed:id,w:W.w,ok:$('#w-receipt').checked,sponsor:$('#w-sponsor').checked,shop:Object.assign({name:W.shop[0],area:W.shop[1],type:W.shop[2]},(l=>l?{addr:l.addr||'',lat:l.lat??null,lng:l.lng??null,pid:l.pid||'',url:l.url||''}:{})(W.shop[3])),visit:$('#w-date').value||TODAY,time:$('#w-time').value,wait:$('#w-wait').value||'기록 안 함',resv:$('#w-resv').value,park:$('#w-park').value,re:$('#w-re').value,menus:W.menus.filter(m=>m[0]).map(m=>[m[0],+m[1]||0,m[2]]),sc:[...W.sc]});
     }else p.head=$('#w-head').value;
@@ -1472,7 +1846,7 @@ document.addEventListener('submit',e=>{
       const LOC=['shop_address','shop_lat','shop_lng','place_id','place_url'],send=()=>sb('/rest/v1/posts',{method:'POST',auth:true,prefer:'return=representation',body:row});
       send().catch(e=>{if(!/shop_address|shop_lat|place_id/i.test(e.message))throw e;   /* 0.0.9 SQL 실행 전이면 위치 없이 저장 */
         LOC.forEach(k=>delete row[k]);toast('위치 칸이 아직 DB에 없어 위치 없이 저장해요. 0.0.9 SQL을 실행해 주세요');return send()}).then(([r])=>{
-        const np=fromRow(r);np.photos=p.photos;POSTS.unshift(np);reset();go('post-'+np.id);
+        const np=fromRow(r);np.photos=p.photos;POSTS.unshift(np);reset();go('post-'+np.id);if(np.shop)questAfterPost(np);
         toast(p.photos?'등록했어요. 사진은 아직 DB에 올라가지 않아 이 화면에서만 보여요':'등록했어요');
       }).catch(err=>{btn.disabled=false;btn.textContent='등록하기';err&&($('#w-err').textContent=koErr(err.message))});
       return;
@@ -1484,7 +1858,7 @@ document.addEventListener('submit',e=>{
 /* 시작: 로그인 상태 확인 → 글 읽기 → 내 추천·스크랩 읽기 → 화면 그리기 */
 (async()=>{
   if(DB_ON)$('#app').innerHTML='<div class="empty">Supabase에서 글을 불러오는 중이에요</div>';
-  await initAuth();await loadPosts();await loadMine();
+  await initAuth();await loadPosts();await loadMine();await loadTiers();
   buildActs();route();
   if(AUTH.justIn&&AUTH.user)toast(nick()+'님, 반가워요');
 })();
