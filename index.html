@@ -495,6 +495,9 @@ dialog.modal textarea{min-height:84px}
 .q-pin.d4{background:#7048e8}.q-no.d4{background:#7048e8}
 .q-pin.done{box-shadow:0 0 0 3px #f2c94c,0 1px 4px rgba(0,0,0,.35)}.q-pin.dim{opacity:.5;filter:grayscale(.5)}
 .q-pin.near{width:20px;height:20px;background:#fff;border-color:#f08c00;color:#f08c00;font-size:11px}
+.q-ci{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--surface)}
+.q-ci.done{border-style:solid;border-color:#2b8a3e}.q-ci p{margin:0;font-size:13.5px;line-height:1.55}.q-ci>.btn{align-self:flex-start}
+.q-ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.q-ans .btn{justify-content:flex-start;text-align:left}.q-ans .btn.bad{opacity:.45;text-decoration:line-through}
 .q-maptop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .q-chmap .q-map{height:230px}
 .q-pin.shop{width:22px;height:22px;background:#fff;border-color:#495057;font-size:12px}
@@ -1639,7 +1642,7 @@ async function loadQuest(){
   if(AUTH.mode!=='supabase'){Q.state='done';Q.err='demo';return null}
   if(!AUTH.user){Q.state='done';Q.err='login';return null}
   Q.state='loading';
-  try{Q.d=await rpc('quest_sync');Q.err='';Q.state='done';Q.no13=!('rewards' in Q.d);Q.d.claimed=Q.d.claimed||[];Q.d.rewards=Q.d.rewards||[];Q.d.coupons=Q.d.coupons||[];TIER_OF[nick()]=Q.d.tier;applyCursor();if(Q.d.title_on)TITLE_OF[nick()]=Q.d.title_on;else delete TITLE_OF[nick()];return Q.d}
+  try{Q.d=await rpc('quest_sync');Q.err='';Q.state='done';Q.no13=!('rewards' in Q.d);Q.d.claimed=Q.d.claimed||[];Q.d.rewards=Q.d.rewards||[];Q.d.coupons=Q.d.coupons||[];Q.no19=!('checkins' in Q.d);Q.d.checkins=Q.d.checkins||[];if(!Q.no19&&!QLMK)await qLoadLm();TIER_OF[nick()]=Q.d.tier;applyCursor();if(Q.d.title_on)TITLE_OF[nick()]=Q.d.title_on;else delete TITLE_OF[nick()];return Q.d}
   catch(e){Q.state='done';Q.err=/quest_sync|function|schema cache|404/i.test(e.message+e.status)?'sql':koErr(e.message);return null}
 }
 async function loadTiers(){if(!DB_ON)return;try{(await sb('/rest/v1/rpc/quest_tiers',{method:'POST',body:{}})).forEach(r=>{TIER_OF[r.nickname]=r.tier;if(r.title)TITLE_OF[r.nickname]=r.title})}catch(e){}}
@@ -1676,13 +1679,13 @@ function questPage(){
   return `<div class="page">${questHead()}${qNote()}
   ${run?qRunBox(run):''}
   ${questTabs('book')}
-  <section><div class="q-maptop"><small class="q-maphint">${QMAP.open.has('book')?'숫자 = 장 · 색 = 막 (주황 1막 · 파랑 2막 · 초록 3막 · 보라 4막) · ✓ = 채운 쪽 · 흐린 점 = 아직 잠긴 장 · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 그 장으로 가요.':'군산 곳곳의 20장 랜드마크를 지도에서 한눈에 봐요.'}</small><button type="button" class="btn" data-qmap="book">${QMAP.open.has('book')?'지도 접기':'🗺 본편 지도'}</button></div>
+  <section><div class="q-maptop"><small class="q-maphint">${QMAP.open.has('book')?'숫자 = 장 · 색 = 막 (주황 1막 · 파랑 2막 · 초록 3막 · 보라 4막) · ✓ = 채운 쪽 · 흐린 점 = 아직 잠긴 장 · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 그 장으로 가요.':'군산 곳곳의 20장 랜드마크를 지도에서 한눈에 봐요.'}</small><span class="chiprow">${isAdmin()&&QLMK?`<button type="button" class="btn" data-qlmsync title="관리자: 카카오 장소 검색 위치를 서버 체크인 기준으로 저장">📌 랜드마크 위치 맞추기 <small class="num">${Object.values(QLMK).filter(x=>x.checked).length}/20</small></button>`:''}<button type="button" class="btn" data-qmap="book">${QMAP.open.has('book')?'지도 접기':'🗺 본편 지도'}</button></span></div>
    ${QMAP.open.has('book')?'<div class="q-map" id="qmap-book" data-map="book" style="height:340px;margin-top:8px"></div>':''}</section>
   ${QUEST.acts.map(a=>`<section><div class="sec-h"><h2>${a.n}막 · ${esc(a.name)} <small>${esc(a.d)}</small></h2>${a.n>1?`<small>${a.n}막 미션은 다음 버전에서 열려요 · 일부 장은 여행 코스로 지금 갈 수 있어요</small>`:''}</div>
    <div class="q-grid">${QUEST.chapters.filter(c=>c.act===a.n).map(c=>{const ms=qMissions(c.id),n=ms.filter(m=>qDone(m.id)).length,open=qChOpen(c),done=qChDone(c.id),conf=qChDone(c.id,true);
      const st=qClaimable(c.id)?'<span class="qs wait">🎁 보상 받기</span>':conf?`<span class="q-stamp">${esc(c.reward.stamp||c.reward.title||c.reward.badge||c.reward.frame||'완료')}</span>`:done?'<span class="qs wait">확인 중</span>':c.coming?'<span class="qs">준비 중</span>':open?`<span class="qs on">${n}/${ms.length}</span>`:'<span class="qs">🔒 잠김</span>';
      const no=(c.act-1)*5+c.seq;
-     return `<a class="q-ch ${open||done?'':'locked'} ${conf?'done':''} ${c.seq===5?'fin':''}" href="#quest-${c.id}"><span class="q-no num">${no}장</span><b>${esc(c.title)}</b><small>📍 ${esc(c.lm)}</small>${st}</a>`}).join('')}</div></section>`).join('')}
+     return `<a class="q-ch ${open||done?'':'locked'} ${conf?'done':''} ${c.seq===5?'fin':''}" href="#quest-${c.id}"><span class="q-no num">${no}장</span><b>${esc(c.title)}</b><small>${qCheckin(c.id)?'✓':'📍'} ${esc(c.lm)}</small>${st}</a>`}).join('')}</div></section>`).join('')}
   ${QMAP.open.has('book')?(setTimeout(qMapsPaint),''):''}<div class="notice-box">미션은 <b>조건에 맞는 리뷰</b>로 깨요. 점수 6개 · 메뉴 1개 이상 · 본문 200자 이상인 리뷰만 인정되고, 협찬 리뷰는 빠져요. 리뷰 1편은 미션 2개까지, 깬 미션은 3일 동안 "확인 중"이었다가 신고 · 숨김이 없으면 확정돼요.</div>
   </div>`}
 function chapterPage(id){
@@ -1696,8 +1699,9 @@ function chapterPage(id){
   <div class="crumb"><a href="#quest">군산 원정</a><span>›</span><span>${c.act}막</span><span>›</span><span>${no}장</span></div>
   <section class="q-page"><p class="q-kicker">수첩 ${no}쪽 · ${c.act}막 ${esc(QUEST.acts[c.act-1].name)}</p><h1>${esc(c.title)}</h1>
    <blockquote>${esc(c.story)}</blockquote>
-   <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)} <small class="hint">(랜드마크 체크인은 다음 버전에서)</small></dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
+   <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)}${qCheckin(c.id)?' <span class="qs ok">체크인 ✓</span>':''}</dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
    ${used.length?`<div class="q-filled"><small>이 쪽에 채운 내 기록</small>${used.map(p=>`<a href="#post-${p.id}">“${esc(p.title)}”</a>`).join('')}</div>`:''}${qClaimBox(c)}</section>
+  ${qCheckinBox(c)}
   <section class="q-chmap"><div class="sec-h"><h2>🗺 ${esc(c.lm)} 주변</h2><small id="qnear-${c.id}"></small></div><div class="q-map" id="qmap-ch-${c.id}" data-map="ch:${c.id}"></div><small class="q-maphint">📍 랜드마크 · 🍴 이 장에서 내가 깬 가게 · ★ 근처 CIRCLE 리뷰 가게(추천 많은 순 6곳). 누르면 이름이 뜨고, 이름을 누르면 카카오맵이나 리뷰로 가요.</small>${(setTimeout(qMapsPaint),'')}</section>
   ${qNote()}${qDemoBox(c)}
   ${!open&&!inRun.length?`<div class="notice-box">${c.coming?'본편에서는 아직 준비 중인 장이에요. 이 장의 미션 일부는 <a href="#quest-course"><b>여행 코스</b></a>로 지금 깰 수 있어요.':c.seq===5?'같은 막의 1~4장을 다 깨면 열려요.':'앞 막을 다 깨면 열려요.'}</div>`:''}
@@ -1740,7 +1744,9 @@ const QLM={'gs-1':['군산근대역사박물관',35.9893,126.7110],'gs-2':['진�
  'gs-16':['임피역',35.9790,126.8690],'gs-17':['채만식문학관',36.0120,126.7520],'gs-18':['군산철새조망대',36.0130,126.7550],
  'gs-19':['금강하굿둑',36.0200,126.7480],'gs-20':['말도',35.8560,126.3170]};
 const QMAP={open:new Set(),pos:{}};
-function qLmPos(k,ch){if(QMAP.pos[ch])return Promise.resolve(QMAP.pos[ch]);const [q,lat,lng]=QLM[ch]||[qc(ch).lm,35.9676,126.7366];
+let QLMK=null;
+async function qLoadLm(){try{const r=await sb('/rest/v1/quest_landmarks?select=chapter_id,name,query,lat,lng,radius_m,checked,quiz,choices,perk');QLMK={};r.forEach(x=>QLMK[x.chapter_id]=x)}catch(e){QLMK=null}}
+function qLmPos(k,ch){const L=QLMK&&QLMK[ch];if(L&&L.checked)return Promise.resolve({lat:L.lat,lng:L.lng,name:qc(ch).lm});if(QMAP.pos[ch])return Promise.resolve(QMAP.pos[ch]);const [q,lat,lng]=QLM[ch]||[qc(ch).lm,35.9676,126.7366];
   const fb={lat,lng,name:qc(ch).lm,approx:true};
   return new Promise(res=>{let done=false;const end=v=>{if(!done){done=true;if(!v.approx)QMAP.pos[ch]=v;res(v)}};setTimeout(()=>end(fb),4000);
     try{new k.maps.services.Places().keywordSearch(q,(r,st)=>{const a=st===k.maps.services.Status.OK&&r.find(x=>(x.address_name||'').includes('군산'));
@@ -1779,12 +1785,54 @@ async function qMapsPaint(){const els=[...document.querySelectorAll('.q-map[data
     else if(kind==='ch'){const c=qc(id);if(!c)continue;
       if(!k){qMapFallback(el,[[(c.act-1)*5+c.seq,c]]);continue}
       const p=await qLmPos(k,c.id);if(!document.body.contains(el))continue;
-      const pins=[{...p,html:'📍',cls:'d'+c.act,label:p.name+(p.approx?' (대략 위치)':''),link:qPlaceLink(p),ext:1,z:4}];
+      const ck=qCheckin(c.id),pins=[{...p,html:ck?'✓':'📍',cls:'d'+c.act+(ck?' done':''),label:p.name+(p.approx?' (대략 위치)':'')+(ck?' · 체크인 완료':''),link:qPlaceLink(p),ext:1,z:4}];
       const mine=new Set();qMissions(id).forEach(m=>{const g=qProg(m.id);if(g&&g.post&&g.s!=='revoked'&&!g.demo){const q=findPost(g.post);if(q&&q.shop&&q.shop.lat!=null&&!mine.has(q.id)){mine.add(q.id);pins.push(qShopPin(q.shop,`${q.shop.name} · 내 기록`,'#post-'+q.id))}}});
       const seen=new Set();POSTS.filter(q=>q.shop&&q.shop.lat!=null&&!mine.has(q.id)&&(q.shop.addr||'').includes(QA)).map(q=>[q,qDist(p,q.shop)]).filter(x=>x[1]<=1500).sort((a,b)=>b[0].up-a[0].up)
         .forEach(([q])=>{const key=q.shop.pid||q.shop.name;if(seen.size>=6||seen.has(key))return;seen.add(key);pins.push({lat:q.shop.lat,lng:q.shop.lng,html:'★',cls:'near',label:`${q.shop.name} · 리뷰 보기`,link:'#post-'+q.id,z:1})});
       const nn=$('#qnear-'+id);if(nn)nn.textContent=seen.size?`★ 랜드마크 1.5km 안의 CIRCLE 리뷰 가게 ${seen.size}곳`:'근처 1.5km 안에 아직 CIRCLE 리뷰가 없어요. 첫 리뷰를 남겨 보세요!';
-      qMapDraw(k,el,pins,[])}}}
+      const map=qMapDraw(k,el,pins,[]),L=QLMK&&QLMK[c.id];
+      if(L&&k.maps.Circle)new k.maps.Circle({map,center:new k.maps.LatLng(L.lat,L.lng),radius:L.radius_m,strokeWeight:1,strokeColor:QCOL[c.act-1],strokeOpacity:.6,fillColor:QCOL[c.act-1],fillOpacity:.08})}}}
+/* 0.0.19 랜드마크 체크인 */
+const qCheckin=ch=>Q.d&&(Q.d.checkins||[]).find(x=>x.ch===ch);
+const QCI={};   /* 장별 체크인 진행 상태 {state:'locating'|'far'|'quiz', dist, lat, lng} */
+function qInRun(ch){const run=qRun(),rc=run&&qCourse(run.course);return !!(rc&&rc.stops.some(s=>qm(s[1]).ch===ch))}
+function qNextPage(c){const i=QUEST.chapters.findIndex(x=>x.id===c.id),n=QUEST.chapters[i+1];
+  return n?`<b>수첩 다음 쪽</b> · ${(n.act-1)*5+n.seq}장 「${esc(n.title)}」 — ${esc(n.hint)}`:'<b>수첩 마지막 쪽</b> · 모든 랜드마크를 돌았네. 이제 등대에 불을 켤 차례야.'}
+function qCheckinBox(c){
+  if(!AUTH.user)return `<div class="q-ci"><b>📍 랜드마크 체크인</b><p>로그인하면 ${esc(c.lm)}에 직접 가서 체크인하고 수첩 쪽 · 쿠폰을 받을 수 있어요.</p></div>`;
+  if(!Q.d)return '';
+  if(Q.no19)return `<div class="q-ci"><b>📍 랜드마크 체크인</b><p>Supabase에서 <b>circle-ver.0.0.19.sql</b>을 실행하면 체크인할 수 있어요.</p></div>`;
+  const ck=qCheckin(c.id),L=QLMK&&QLMK[c.id];
+  if(ck)return `<div class="q-ci done"><b>✓ ${esc(c.lm)} 체크인 완료</b> <small class="num">${kst(ck.at).slice(0,16).replace('T',' ')}${ck.demo?' · 시연':ck.dist!=null?` · ${ck.dist}m 거리`:''}</small><p>${qNextPage(c)}</p></div>`;
+  const can=qChOpen(c)||qInRun(c.id),st=QCI[c.id]||{};
+  const demo=isAdmin()?`<p class="hint">발표 시연용 · <button type="button" class="link-btn" data-qcidemo="${c.id}"><b>관리자 본인 계정으로 체크인 바로 하기</b></button> (거리 · 퀴즈 없이, 관리 기록에 남아요)</p>`:'';
+  if(!can)return `<div class="q-ci"><b>📍 랜드마크 체크인</b><p>이 장이 열리면(또는 이 장이 들어간 여행 코스를 시작하면) 체크인할 수 있어요.</p>${demo}</div>`;
+  const r=L?L.radius_m:500;
+  let body;
+  if(st.state==='quiz'&&L)body=`<p>도착 확인! <span class="num">${st.dist}m</span> 거리예요. 수첩 퀴즈를 맞히면 체크인돼요.</p><p class="q-quiz"><b>Q. ${esc(L.quiz)}</b></p><div class="q-ans">${L.choices.map((x,i)=>`<button type="button" class="btn" data-qans="${c.id}|${i}">${i+1}. ${esc(x)}</button>`).join('')}</div><small class="hint">힌트는 위 이야기 속에 있어요. 하루 3번까지 틀릴 수 있어요.</small>`;
+  else if(st.state==='far')body=`<p>아직 랜드마크에서 <b class="num">${st.dist>=1000?(st.dist/1000).toFixed(1)+'km':st.dist+'m'}</b> 떨어져 있어요. <span class="num">${r}m</span> 안으로 가서 다시 눌러 주세요.</p><button type="button" class="btn primary" data-qci="${c.id}">📍 다시 위치 확인</button>`;
+  else body=`<p>${esc(c.lm)}에 가서 버튼을 누르면 휴대폰 위치로 도착을 확인해요(<span class="num">${r}m</span> 안). 수첩 퀴즈를 맞히면 <b>+10점</b>, 수첩 다음 쪽${L&&L.perk?`, 근처 제휴 식당 <b>${esc(L.perk)}</b> 쿠폰(3일)`:''}을 받아요.</p><button type="button" class="btn primary" data-qci="${c.id}" ${st.state==='locating'?'disabled':''}>${st.state==='locating'?'위치 확인 중…':'📍 여기 도착했어요'}</button>`;
+  return `<div class="q-ci"><b>📍 랜드마크 체크인</b>${body}${demo}</div>`}
+function qLocate(ch){const L=QLMK&&QLMK[ch];if(!L){toast('랜드마크 정보를 불러오지 못했어요');return}
+  if(!navigator.geolocation){toast('이 브라우저는 위치를 알려 주지 않아요');return}
+  QCI[ch]={state:'locating'};render();
+  navigator.geolocation.getCurrentPosition(p=>{const me={lat:p.coords.latitude,lng:p.coords.longitude},dist=Math.round(qDist(me,L));
+      QCI[ch]={state:dist<=L.radius_m?'quiz':'far',dist,...me};render()},
+    e=>{delete QCI[ch];render();toast(e.code===1?'위치 권한을 허용해야 체크인할 수 있어요 (주소창 왼쪽 아이콘 → 위치 허용)':'위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요')},
+    {enableHighAccuracy:true,timeout:12000,maximumAge:0})}
+function showCheckin(r,c){let d=$('#reward-dlg');
+  if(!d){d=document.createElement('dialog');d.id='reward-dlg';d.className='modal reward';document.body.appendChild(d)}
+  const cp=r.coupon&&r.coupon.code?r.coupon:null;
+  d.innerHTML=`<div class="rw"><p class="q-kicker" style="color:var(--accent)">📍 체크인 완료 · +10점</p><h2>${esc(c.lm)}</h2>
+   <p>${qNextPage(c)}</p>
+   ${cp?couponCard(Object.assign({status:'issued',source:c.id+':checkin'},cp)):r.coupon&&r.coupon.young?'<p class="hint">체크인 쿠폰은 가입 14일이 지난 회원부터 받을 수 있어요.</p>':''}
+   <div class="rw-btns">${cp?'<a class="btn" href="#me" data-qclose>쿠폰함 보기</a>':''}<button type="button" class="btn primary" data-qclose>닫기</button></div></div>`;
+  d.showModal()}
+async function qSyncLandmarks(){const k=await kakaoReady();if(!k){toast('카카오 지도를 불러오지 못했어요. 배포 주소에서 해 주세요');return}
+  toast('카카오에서 랜드마크 20곳을 찾는 중이에요');QMAP.pos={};
+  const list=[];for(const c of QUEST.chapters){const L=QLMK&&QLMK[c.id];const p=await new Promise(res=>{try{new k.maps.services.Places().keywordSearch(L?L.query:(QLM[c.id]||[c.lm])[0],(r,st)=>{const a=st===k.maps.services.Status.OK&&r.find(x=>(x.address_name||'').includes('군산'));res(a?{id:c.id,lat:+a.y,lng:+a.x}:null)})}catch(e){res(null)}});if(p)list.push(p)}
+  if(!list.length){toast('찾은 곳이 없어요');return}
+  try{const n=await rpc('quest_admin_set_landmarks',{p:list});await qLoadLm();render();toast(`랜드마크 ${n}곳 위치를 카카오 검색 위치로 맞췄어요 (반경 300m)`)}catch(e){toast(koErr(e.message))}}
 /* 글쓰기: 고른 가게로 도전할 수 있는 미션 안내 (주소 조건만 미리 봄, 실제 판정은 등록 뒤 서버에서) */
 function qOpenFor(m){const c=qc(m.ch),run=qRun(),rc=run&&qCourse(run.course);
   return !qDone(m.id)&&!m.rule.agg&&!m.fin&&(qChOpen(c)||(rc&&rc.stops.some(s=>s[1]===m.id)))}
@@ -1806,7 +1854,7 @@ const qClaimable=ch=>!!(Q.d&&!Q.no13&&qChDone(ch,true)&&!qClaimed(ch));
 const titleTag=n=>TITLE_OF[n]?`<span class="q-title">「${esc(TITLE_OF[n])}」</span>`:'';
 const RWK={stamp:'도장',title:'칭호',frame:'테두리',badge:'배지'};
 function couponCard(c,big){const off=c.status!=='issued';
-  return `<div class="coupon ${off?'off':''}"><small>${esc(c.shop)} · ${esc(qc(c.source)?qc(c.source).title+' 보상':'원정 보상')}</small><b>${esc(c.perk)}</b><span class="code">${esc(c.code)}</span>
+  return `<div class="coupon ${off?'off':''}"><small>${esc(c.shop)} · ${esc(qc(c.source)?qc(c.source).title+' 보상':/:checkin$/.test(c.source||'')&&qc(c.source.split(':')[0])?qc(c.source.split(':')[0]).lm.split(' · ')[0]+' 체크인':'원정 보상')}</small><b>${esc(c.perk)}</b><span class="code">${esc(c.code)}</span>
    <small>${off?({used:'사용함',expired:'기한 지남',revoked:'취소됨'}[c.status]||c.status):`<span class="num">${kst(c.until).slice(0,10).replace(/-/g,'.')}</span>까지 · 사장님께 이 화면을 보여 주세요`}</small></div>`}
 function showReward(r){let d=$('#reward-dlg');
   if(!d){d=document.createElement('dialog');d.id='reward-dlg';d.className='modal reward';document.body.appendChild(d)}
@@ -1873,6 +1921,15 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr.row');if(!t)return;
   const d=t.dataset;
   if(d.qtag!=null){const [g,v]=d.qtag.split('|');if(g==='취향'){const a=Q.tags[g]||[];Q.tags[g]=a.includes(v)?a.filter(x=>x!==v):a.length>=3?(toast('취향은 3개까지 고를 수 있어요'),a):[...a,v]}else Q.tags[g]=Q.tags[g]===v?null:v;render();return}
+  if(d.qci){qLocate(d.qci);return}
+  if(d.qans){if(Q.busy)return;const [ch,i]=d.qans.split('|'),st=QCI[ch];if(!st)return;Q.busy=true;t.disabled=true;
+    rpc('quest_checkin',{p_chapter:ch,p_lat:st.lat,p_lng:st.lng,p_answer:+i}).then(r=>{Q.busy=false;
+      if(!r.ok){t.disabled=false;t.classList.add('bad');toast(r.left>0?`아쉽게도 틀렸어요. 오늘 ${r.left}번 더 도전할 수 있어요`:'오늘은 더 도전할 수 없어요. 내일 다시 와 주세요');if(r.left<=0){delete QCI[ch];render()}return}
+      delete QCI[ch];Q.d=r.state;TIER_OF[nick()]=r.state.tier;applyCursor();render();showCheckin(r,qc(ch))})
+     .catch(err=>{Q.busy=false;delete QCI[ch];render();toast(koErr(err.message))});return}
+  if(d.qcidemo){if(Q.busy)return;Q.busy=true;t.disabled=true;const ch=d.qcidemo;
+    rpc('quest_admin_checkin',{p_chapter:ch}).then(r=>{Q.busy=false;Q.d=r.state;TIER_OF[nick()]=r.state.tier;applyCursor();render();showCheckin(r,qc(ch))}).catch(err=>{Q.busy=false;t.disabled=false;toast(koErr(err.message))});return}
+  if(d.qlmsync!=null){qSyncLandmarks();return}
   if(d.qmap){QMAP.open.has(d.qmap)?QMAP.open.delete(d.qmap):QMAP.open.add(d.qmap);render();return}
   if(d.qstart!=null||d.qstop!=null){if(needLogin('코스를 시작하려면 로그인해 주세요.'))return;if(Q.err==='sql'||Q.err==='demo'){toast(Q.err==='sql'?'먼저 0.0.12 SQL을 실행해 주세요':'데모 모드에서는 코스를 저장할 수 없어요');return}
     if(Q.busy)return;Q.busy=true;t.disabled=true;
