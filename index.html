@@ -485,6 +485,16 @@ dialog.modal textarea{min-height:84px}
 .q-stops li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:start}
 .q-stops li>.num{font-size:11.5px;color:var(--accent);font-weight:700;padding-top:2px}
 .q-stops small{display:block;color:var(--ink-soft);font-size:12px}
+.q-map{height:260px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--surface-2,#f3f1ec)}
+.q-map.off{height:auto;padding:10px 12px;font-size:13px}
+.q-map.off ul{margin:6px 0 0;padding-left:18px}
+.q-no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;margin-right:4px;vertical-align:1px}
+.q-no.d1{background:#d9480f}.q-no.d2{background:#1c7ed6}.q-no.d3{background:#2b8a3e}
+.q-pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 12.5px/1 sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
+.q-pin.d1{background:#d9480f}.q-pin.d2{background:#1c7ed6}.q-pin.d3{background:#2b8a3e}
+.q-pin.shop{width:22px;height:22px;background:#fff;border-color:#495057;font-size:12px}
+.q-tip{position:relative;bottom:34px;padding:4px 8px;border-radius:8px;background:#212529;color:#fff;font:600 12px/1.3 sans-serif;white-space:nowrap}
+.q-maphint{font-size:12px;color:var(--muted)}
 .q-cf{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:auto}
 .q-hint{margin-top:10px;padding:12px 14px;border-radius:10px;background:#eef3fa;border:1px solid #c9d8ec;font-size:13.5px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .q-hint{background:#17233a;border-color:#2c3e5f}}
@@ -1703,15 +1713,47 @@ function coursePage(){
   const card=({c,hit})=>{const running=run&&run.course===c.id;
     return `<article class="q-course ${running?'on':''}"><div class="q-ct"><div><b>${esc(c.title)}</b><div class="chiprow"><span class="tag with">${DAYN[c.days]}</span><span class="tag">${esc(c.move)}</span>${c.tags.map(x=>`<span class="tag ${(t['취향']||[]).includes(x)||t['동행']===x?'ok':''}">${esc(x)}</span>`).join('')}</div></div>${hit?`<span class="qs on">태그 ${hit}개 맞음</span>`:''}</div>
      <p class="q-intro">${esc(c.intro)}</p>
-     <ol class="q-stops">${c.stops.map(([day,mid])=>{const m=qm(mid),ch=qc(m.ch);return `<li><span class="num">${day}일차</span><div><b>📍 ${esc(ch.lm)}</b> → ${esc(m.title)}<small>${esc(m.howto)}</small></div>${running||qDone(mid)?qStatus(m):''}</li>`}).join('')}</ol>
-     <div class="q-cf">${doneRuns.includes(c.id)?'<span class="qs ok">완주한 코스</span>':''}${running?'<button type="button" class="btn" data-qstop>코스 그만두기</button><a class="btn primary" href="#write" data-qwrite>리뷰 쓰기</a>':`<button type="button" class="btn primary" data-qstart="${c.id}">${run?'이 코스로 바꾸기':'이 코스 시작'}</button>`}</div></article>`};
+     <ol class="q-stops">${c.stops.map(([day,mid],i)=>{const m=qm(mid),ch=qc(m.ch);return `<li><span class="num">${day}일차</span><div><b><i class="q-no d${day}">${i+1}</i>${esc(ch.lm)}</b> → ${esc(m.title)}<small>${esc(m.howto)}</small></div>${running||qDone(mid)?qStatus(m):''}</li>`}).join('')}</ol>
+     ${QMAP.open.has(c.id)?`<div class="q-map" id="qmap-${c.id}"></div><small class="q-maphint">숫자 = 들를 랜드마크 순서 · 색 = 일차 (주황 1일 · 파랑 2일 · 초록 3일) · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 이름이 보여요.</small>`:''}
+     <div class="q-cf"><button type="button" class="btn" data-qmap="${c.id}">${QMAP.open.has(c.id)?'지도 접기':'🗺 코스 지도'}</button>${doneRuns.includes(c.id)?'<span class="qs ok">완주한 코스</span>':''}${running?'<button type="button" class="btn" data-qstop>코스 그만두기</button><a class="btn primary" href="#write" data-qwrite>리뷰 쓰기</a>':`<button type="button" class="btn primary" data-qstart="${c.id}">${run?'이 코스로 바꾸기':'이 코스 시작'}</button>`}</div></article>`};
   return `<div class="page">${questHead()}${qNote()}${questTabs('course')}
   <section class="q-pick"><p class="q-intro">"길게 머물 사람에겐 수첩 전체를, 잠깐 들르는 사람에겐 짧은 길을 알려 주지." 일정과 취향을 고르면 맞는 길을 건네줄게요. 코스에서 채운 쪽은 본편에도 그대로 인정돼요.</p>
    ${Object.entries(QTAGS).map(([g,vs])=>`<div class="q-tg"><span class="lbl">${g}${g==='일정'||g==='이동'?' <small>필수</small>':g==='취향'?' <small>3개까지</small>':' <small>선택</small>'}</span><div class="chiprow">${vs.map(v=>chip(g,v,g==='취향')).join('')}</div></div>`).join('')}</section>
   ${run&&qCourse(run.course)?`<section><div class="sec-h"><h2>진행 중인 코스</h2></div>${card({c:qCourse(run.course),hit:0})}</section>`:''}
   ${(()=>{const rest=list.filter(x=>!run||x.c.id!==run.course);return `<section><div class="sec-h"><h2>${ready?'나에게 맞는 코스':'코스 전체'} <small class="num">${rest.length}개</small></h2>${ready?'':'<small>일정 · 이동을 고르면 맞는 코스만 보여요</small>'}</div>
    <div class="q-courses">${rest.map(card).join('')||`<div class="empty">${list.length?'진행 중인 코스 말고는 맞는 코스가 없어요':'맞는 코스가 없어요'}</div>`}</div></section>`})()}
-  <div class="notice-box">코스를 시작한 뒤 쓴 리뷰만 코스 미션으로 인정돼요. 일정 시간 제한과 랜드마크 체크인은 다음 버전에서 붙어요. 동행 태그에 따라 미션 문구가 바뀌는 기능도 다음 단계예요.</div></div>`}
+  ${QMAP.open.size?(setTimeout(qMapsPaint),''):''}<div class="notice-box">코스를 시작한 뒤 쓴 리뷰만 코스 미션으로 인정돼요. 일정 시간 제한과 랜드마크 체크인은 다음 버전에서 붙어요. 동행 태그에 따라 미션 문구가 바뀌는 기능도 다음 단계예요.</div></div>`}
+/* 0.0.17 코스 지도 (카카오맵). 랜드마크 위치는 카카오 장소 검색으로 찾고, 못 찾으면 아래 대략 좌표를 씀 */
+const QLM={'gs-1':['군산근대역사박물관',35.9893,126.7110],'gs-2':['진포해양테마공원',35.9905,126.7083],'gs-3':['군산 구조선은행',35.9881,126.7130],
+ 'gs-4':['군산 동국사',35.9823,126.7091],'gs-5':['신흥동일본식가옥',35.9818,126.7110],'gs-6':['은파호수공원 물빛다리',35.9555,126.7260],
+ 'gs-7':['월명공원 수시탑',35.9890,126.7200],'gs-8':['경암동철길마을',35.9808,126.7378],'gs-9':['군산3.1운동100주년기념관',35.9842,126.7183],
+ 'gs-10':['초원사진관',35.9840,126.7124],'gs-11':['해망굴',35.9905,126.7155],'gs-12':['새만금방조제',35.9370,126.5260],
+ 'gs-13':['신시도',35.8240,126.4700],'gs-14':['선유도 망주봉',35.8090,126.4150],'gs-15':['고군산대교',35.8170,126.4330],
+ 'gs-16':['임피역',35.9790,126.8690],'gs-17':['채만식문학관',36.0120,126.7520],'gs-18':['군산철새조망대',36.0130,126.7550],
+ 'gs-19':['금강하굿둑',36.0200,126.7480],'gs-20':['말도',35.8560,126.3170]};
+const QMAP={open:new Set(),pos:{}};
+function qLmPos(k,ch){if(QMAP.pos[ch])return Promise.resolve(QMAP.pos[ch]);const [q,lat,lng]=QLM[ch]||[qc(ch).lm,35.9676,126.7366];
+  const fb={lat,lng,name:qc(ch).lm,approx:true};
+  return new Promise(res=>{let done=false;const end=v=>{if(!done){done=true;if(!v.approx)QMAP.pos[ch]=v;res(v)}};setTimeout(()=>end(fb),4000);
+    try{new k.maps.services.Places().keywordSearch(q,(r,st)=>{const a=st===k.maps.services.Status.OK&&r.find(x=>(x.address_name||'').includes('군산'));
+      end(a?{lat:+a.y,lng:+a.x,name:qc(ch).lm,pid:a.id}:fb)})}catch(e){end(fb)}})}
+function qMyShop(mid){const g=Q.d&&(Q.d.progress||[]).find(x=>x.m===mid&&x.post&&!x.demo);if(!g)return null;
+  const p=POSTS.find(x=>String(x.id)===String(g.post));return p&&p.shop&&p.shop.lat!=null?p.shop:null}
+async function qMapsPaint(){const k=await kakaoReady();
+  for(const id of QMAP.open){const el=$('#qmap-'+id),c=qCourse(id);if(!el||!c||el.dataset.done)continue;el.dataset.done=1;
+    if(!k){el.classList.add('off');el.innerHTML=`카카오 지도를 불러오지 못했어요(배포 주소에서만 열려요). 랜드마크를 카카오맵에서 바로 볼 수 있어요.<ul>${c.stops.map(([d,mid],i)=>{const ch=qc(qm(mid).ch);return `<li><a href="https://map.kakao.com/link/search/${encodeURIComponent((QLM[ch.id]||[ch.lm])[0])}" target="_blank" rel="noopener">${i+1}. ${esc(ch.lm)}</a></li>`}).join('')}</ul>`;continue}
+    const pts=await Promise.all(c.stops.map(([d,mid])=>qLmPos(k,qm(mid).ch)));if(!document.body.contains(el))continue;
+    const map=new k.maps.Map(el,{center:new k.maps.LatLng(pts[0].lat,pts[0].lng),level:6}),bounds=new k.maps.LatLngBounds();let tip=null;
+    const pin=(pos,html,cls,label,link)=>{const d=document.createElement('div');d.className='q-pin '+cls;d.innerHTML=html;d.title=label;
+      d.onclick=()=>{if(tip)tip.setMap(null);const t=document.createElement('a');t.className='q-tip';t.textContent=label+' ↗';t.href=link;t.target='_blank';t.rel='noopener';
+        tip=new k.maps.CustomOverlay({position:pos,content:t,yAnchor:1,zIndex:9});tip.setMap(map)};
+      new k.maps.CustomOverlay({map,position:pos,content:d,yAnchor:.5,zIndex:cls==='shop'?2:3});bounds.extend(pos)};
+    const path=[];
+    c.stops.forEach(([day,mid],i)=>{const p=pts[i],pos=new k.maps.LatLng(p.lat,p.lng);path.push(pos);
+      pin(pos,String(i+1),'d'+day,`${i+1}. ${p.name}${p.approx?' (대략 위치)':''}`,p.pid?'https://place.map.kakao.com/'+p.pid:`https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}`);
+      const sh=qMyShop(mid);if(sh){const sp=new k.maps.LatLng(sh.lat,sh.lng);pin(sp,'🍴','shop',`${sh.name} · ${qm(mid).title}`,mapLinks(sh).kakao)}});
+    new k.maps.Polyline({map,path,strokeWeight:3,strokeColor:'#495057',strokeOpacity:.7,strokeStyle:'shortdash'});
+    if(path.length>1)map.setBounds(bounds,40,40,40,40)}}
 /* 글쓰기: 고른 가게로 도전할 수 있는 미션 안내 (주소 조건만 미리 봄, 실제 판정은 등록 뒤 서버에서) */
 function qOpenFor(m){const c=qc(m.ch),run=qRun(),rc=run&&qCourse(run.course);
   return !qDone(m.id)&&!m.rule.agg&&!m.fin&&(qChOpen(c)||(rc&&rc.stops.some(s=>s[1]===m.id)))}
@@ -1800,6 +1842,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,tr.row');if(!t)return;
   const d=t.dataset;
   if(d.qtag!=null){const [g,v]=d.qtag.split('|');if(g==='취향'){const a=Q.tags[g]||[];Q.tags[g]=a.includes(v)?a.filter(x=>x!==v):a.length>=3?(toast('취향은 3개까지 고를 수 있어요'),a):[...a,v]}else Q.tags[g]=Q.tags[g]===v?null:v;render();return}
+  if(d.qmap){QMAP.open.has(d.qmap)?QMAP.open.delete(d.qmap):QMAP.open.add(d.qmap);render();return}
   if(d.qstart!=null||d.qstop!=null){if(needLogin('코스를 시작하려면 로그인해 주세요.'))return;if(Q.err==='sql'||Q.err==='demo'){toast(Q.err==='sql'?'먼저 0.0.12 SQL을 실행해 주세요':'데모 모드에서는 코스를 저장할 수 없어요');return}
     if(Q.busy)return;Q.busy=true;t.disabled=true;
     (d.qstart!=null?rpc('quest_start_course',{p_course:d.qstart}):rpc('quest_stop_course')).then(r=>{Q.d=r;Q.busy=false;render();window.scrollTo(0,0);toast(d.qstart!=null?(r.new?`코스를 시작했어요. 미션 ${r.new}개를 바로 깼어요`:'코스를 시작했어요. 이제 쓰는 리뷰가 코스 미션으로 확인돼요'):'코스를 그만뒀어요. 채운 쪽은 그대로 남아요')})
