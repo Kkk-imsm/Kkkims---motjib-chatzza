@@ -1009,10 +1009,21 @@ async function loadWeather(force){
     try{sessionStorage.setItem('circle-wx',JSON.stringify({now:WX.now,place:WX.place,at:Date.now()}))}catch(e){}
   }catch(e){WX.state='fail'}
   paintWx()}
+/* 0.0.16 좌표 → 동네 이름 (카카오 지도 services의 coord2RegionCode). 키가 없거나 실패하면 null */
+async function wxRegion(lat,lng){
+  const k=await kakaoReady();if(!k||!k.maps.services)return null;
+  return new Promise(res=>{let done=false;const end=v=>{if(!done){done=true;res(v)}};setTimeout(()=>end(null),4000);
+    try{new k.maps.services.Geocoder().coord2RegionCode(lng,lat,(r,st)=>{
+      if(st!==k.maps.services.Status.OK||!r||!r.length)return end(null);
+      const a=r.find(x=>x.region_type==='H')||r[0];
+      const sido=(a.region_1depth_name||'').replace(/(특별자치도|특별자치시|특별시|광역시|도)$/,'');
+      const gu=a.region_2depth_name||'',dong=a.region_3depth_name||'';
+      end([gu||sido,dong].filter(Boolean).join(' ')||null)})}catch(e){end(null)}})}
 function wxMyPlace(){
   if(!navigator.geolocation){toast('이 브라우저는 위치를 알려 주지 않아요');return}
   toast('위치를 확인하는 중이에요');
-  navigator.geolocation.getCurrentPosition(p=>{WX.pos={name:'내 위치',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};WX.demo=null;loadWeather(true)},
+  navigator.geolocation.getCurrentPosition(async p=>{const pos={name:'내 위치',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};
+      pos.name=await wxRegion(pos.lat,pos.lng)||'내 위치';WX.pos=pos;WX.demo=null;loadWeather(true)},
     ()=>toast('위치 권한이 없어서 군산 날씨로 보여 드려요'),{timeout:8000,maximumAge:600000})}
 
 function home(){
