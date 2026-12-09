@@ -492,6 +492,11 @@ dialog.modal textarea{min-height:84px}
 .q-no.d1{background:#d9480f}.q-no.d2{background:#1c7ed6}.q-no.d3{background:#2b8a3e}
 .q-pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 12.5px/1 sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
 .q-pin.d1{background:#d9480f}.q-pin.d2{background:#1c7ed6}.q-pin.d3{background:#2b8a3e}
+.q-pin.d4{background:#7048e8}.q-no.d4{background:#7048e8}
+.q-pin.done{box-shadow:0 0 0 3px #f2c94c,0 1px 4px rgba(0,0,0,.35)}.q-pin.dim{opacity:.5;filter:grayscale(.5)}
+.q-pin.near{width:20px;height:20px;background:#fff;border-color:#f08c00;color:#f08c00;font-size:11px}
+.q-maptop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.q-chmap .q-map{height:230px}
 .q-pin.shop{width:22px;height:22px;background:#fff;border-color:#495057;font-size:12px}
 .q-tip{position:relative;bottom:34px;padding:4px 8px;border-radius:8px;background:#212529;color:#fff;font:600 12px/1.3 sans-serif;white-space:nowrap}
 .q-maphint{font-size:12px;color:var(--muted)}
@@ -1671,12 +1676,14 @@ function questPage(){
   return `<div class="page">${questHead()}${qNote()}
   ${run?qRunBox(run):''}
   ${questTabs('book')}
+  <section><div class="q-maptop"><small class="q-maphint">${QMAP.open.has('book')?'숫자 = 장 · 색 = 막 (주황 1막 · 파랑 2막 · 초록 3막 · 보라 4막) · ✓ = 채운 쪽 · 흐린 점 = 아직 잠긴 장 · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 그 장으로 가요.':'군산 곳곳의 20장 랜드마크를 지도에서 한눈에 봐요.'}</small><button type="button" class="btn" data-qmap="book">${QMAP.open.has('book')?'지도 접기':'🗺 본편 지도'}</button></div>
+   ${QMAP.open.has('book')?'<div class="q-map" id="qmap-book" data-map="book" style="height:340px;margin-top:8px"></div>':''}</section>
   ${QUEST.acts.map(a=>`<section><div class="sec-h"><h2>${a.n}막 · ${esc(a.name)} <small>${esc(a.d)}</small></h2>${a.n>1?`<small>${a.n}막 미션은 다음 버전에서 열려요 · 일부 장은 여행 코스로 지금 갈 수 있어요</small>`:''}</div>
    <div class="q-grid">${QUEST.chapters.filter(c=>c.act===a.n).map(c=>{const ms=qMissions(c.id),n=ms.filter(m=>qDone(m.id)).length,open=qChOpen(c),done=qChDone(c.id),conf=qChDone(c.id,true);
      const st=qClaimable(c.id)?'<span class="qs wait">🎁 보상 받기</span>':conf?`<span class="q-stamp">${esc(c.reward.stamp||c.reward.title||c.reward.badge||c.reward.frame||'완료')}</span>`:done?'<span class="qs wait">확인 중</span>':c.coming?'<span class="qs">준비 중</span>':open?`<span class="qs on">${n}/${ms.length}</span>`:'<span class="qs">🔒 잠김</span>';
      const no=(c.act-1)*5+c.seq;
      return `<a class="q-ch ${open||done?'':'locked'} ${conf?'done':''} ${c.seq===5?'fin':''}" href="#quest-${c.id}"><span class="q-no num">${no}장</span><b>${esc(c.title)}</b><small>📍 ${esc(c.lm)}</small>${st}</a>`}).join('')}</div></section>`).join('')}
-  <div class="notice-box">미션은 <b>조건에 맞는 리뷰</b>로 깨요. 점수 6개 · 메뉴 1개 이상 · 본문 200자 이상인 리뷰만 인정되고, 협찬 리뷰는 빠져요. 리뷰 1편은 미션 2개까지, 깬 미션은 3일 동안 "확인 중"이었다가 신고 · 숨김이 없으면 확정돼요.</div>
+  ${QMAP.open.has('book')?(setTimeout(qMapsPaint),''):''}<div class="notice-box">미션은 <b>조건에 맞는 리뷰</b>로 깨요. 점수 6개 · 메뉴 1개 이상 · 본문 200자 이상인 리뷰만 인정되고, 협찬 리뷰는 빠져요. 리뷰 1편은 미션 2개까지, 깬 미션은 3일 동안 "확인 중"이었다가 신고 · 숨김이 없으면 확정돼요.</div>
   </div>`}
 function chapterPage(id){
   const c=qc(id);if(!c)return `<div class="empty">없는 장이에요. <a href="#quest">원정 지도로</a></div>`;
@@ -1691,6 +1698,7 @@ function chapterPage(id){
    <blockquote>${esc(c.story)}</blockquote>
    <dl class="kv"><dt>📍 들를 곳</dt><dd>${esc(c.lm)} <small class="hint">(랜드마크 체크인은 다음 버전에서)</small></dd><dt>✎ 맛집 힌트</dt><dd>${esc(c.hint)}</dd><dt>보상</dt><dd>${rwt}</dd></dl>
    ${used.length?`<div class="q-filled"><small>이 쪽에 채운 내 기록</small>${used.map(p=>`<a href="#post-${p.id}">“${esc(p.title)}”</a>`).join('')}</div>`:''}${qClaimBox(c)}</section>
+  <section class="q-chmap"><div class="sec-h"><h2>🗺 ${esc(c.lm)} 주변</h2><small id="qnear-${c.id}"></small></div><div class="q-map" id="qmap-ch-${c.id}" data-map="ch:${c.id}"></div><small class="q-maphint">📍 랜드마크 · 🍴 이 장에서 내가 깬 가게 · ★ 근처 CIRCLE 리뷰 가게(추천 많은 순 6곳). 누르면 이름이 뜨고, 이름을 누르면 카카오맵이나 리뷰로 가요.</small>${(setTimeout(qMapsPaint),'')}</section>
   ${qNote()}${qDemoBox(c)}
   ${!open&&!inRun.length?`<div class="notice-box">${c.coming?'본편에서는 아직 준비 중인 장이에요. 이 장의 미션 일부는 <a href="#quest-course"><b>여행 코스</b></a>로 지금 깰 수 있어요.':c.seq===5?'같은 막의 1~4장을 다 깨면 열려요.':'앞 막을 다 깨면 열려요.'}</div>`:''}
   <section><div class="sec-h"><h2>미션 <small>${ms.filter(m=>qDone(m.id)).length}/${ms.length}</small></h2>${AUTH.user&&(open||inRun.length)?'<a href="#write" data-qwrite>이 장 리뷰 쓰기 →</a>':''}</div>
@@ -1714,7 +1722,7 @@ function coursePage(){
     return `<article class="q-course ${running?'on':''}"><div class="q-ct"><div><b>${esc(c.title)}</b><div class="chiprow"><span class="tag with">${DAYN[c.days]}</span><span class="tag">${esc(c.move)}</span>${c.tags.map(x=>`<span class="tag ${(t['취향']||[]).includes(x)||t['동행']===x?'ok':''}">${esc(x)}</span>`).join('')}</div></div>${hit?`<span class="qs on">태그 ${hit}개 맞음</span>`:''}</div>
      <p class="q-intro">${esc(c.intro)}</p>
      <ol class="q-stops">${c.stops.map(([day,mid],i)=>{const m=qm(mid),ch=qc(m.ch);return `<li><span class="num">${day}일차</span><div><b><i class="q-no d${day}">${i+1}</i>${esc(ch.lm)}</b> → ${esc(m.title)}<small>${esc(m.howto)}</small></div>${running||qDone(mid)?qStatus(m):''}</li>`}).join('')}</ol>
-     ${QMAP.open.has(c.id)?`<div class="q-map" id="qmap-${c.id}"></div><small class="q-maphint">숫자 = 들를 랜드마크 순서 · 색 = 일차 (주황 1일 · 파랑 2일 · 초록 3일) · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 이름이 보여요.</small>`:''}
+     ${QMAP.open.has(c.id)?`<div class="q-map" id="qmap-${c.id}" data-map="course:${c.id}"></div><small class="q-maphint">숫자 = 들를 랜드마크 순서 · 색 = 일차 (주황 1일 · 파랑 2일 · 초록 3일) · 🍴 = 내가 미션을 깬 가게. 동그라미를 누르면 이름이 보여요.</small>`:''}
      <div class="q-cf"><button type="button" class="btn" data-qmap="${c.id}">${QMAP.open.has(c.id)?'지도 접기':'🗺 코스 지도'}</button>${doneRuns.includes(c.id)?'<span class="qs ok">완주한 코스</span>':''}${running?'<button type="button" class="btn" data-qstop>코스 그만두기</button><a class="btn primary" href="#write" data-qwrite>리뷰 쓰기</a>':`<button type="button" class="btn primary" data-qstart="${c.id}">${run?'이 코스로 바꾸기':'이 코스 시작'}</button>`}</div></article>`};
   return `<div class="page">${questHead()}${qNote()}${questTabs('course')}
   <section class="q-pick"><p class="q-intro">"길게 머물 사람에겐 수첩 전체를, 잠깐 들르는 사람에겐 짧은 길을 알려 주지." 일정과 취향을 고르면 맞는 길을 건네줄게요. 코스에서 채운 쪽은 본편에도 그대로 인정돼요.</p>
@@ -1739,21 +1747,44 @@ function qLmPos(k,ch){if(QMAP.pos[ch])return Promise.resolve(QMAP.pos[ch]);const
       end(a?{lat:+a.y,lng:+a.x,name:qc(ch).lm,pid:a.id}:fb)})}catch(e){end(fb)}})}
 function qMyShop(mid){const g=Q.d&&(Q.d.progress||[]).find(x=>x.m===mid&&x.post&&!x.demo);if(!g)return null;
   const p=POSTS.find(x=>String(x.id)===String(g.post));return p&&p.shop&&p.shop.lat!=null?p.shop:null}
-async function qMapsPaint(){const k=await kakaoReady();
-  for(const id of QMAP.open){const el=$('#qmap-'+id),c=qCourse(id);if(!el||!c||el.dataset.done)continue;el.dataset.done=1;
-    if(!k){el.classList.add('off');el.innerHTML=`카카오 지도를 불러오지 못했어요(배포 주소에서만 열려요). 랜드마크를 카카오맵에서 바로 볼 수 있어요.<ul>${c.stops.map(([d,mid],i)=>{const ch=qc(qm(mid).ch);return `<li><a href="https://map.kakao.com/link/search/${encodeURIComponent((QLM[ch.id]||[ch.lm])[0])}" target="_blank" rel="noopener">${i+1}. ${esc(ch.lm)}</a></li>`}).join('')}</ul>`;continue}
-    const pts=await Promise.all(c.stops.map(([d,mid])=>qLmPos(k,qm(mid).ch)));if(!document.body.contains(el))continue;
-    const map=new k.maps.Map(el,{center:new k.maps.LatLng(pts[0].lat,pts[0].lng),level:6}),bounds=new k.maps.LatLngBounds();let tip=null;
-    const pin=(pos,html,cls,label,link)=>{const d=document.createElement('div');d.className='q-pin '+cls;d.innerHTML=html;d.title=label;
-      d.onclick=()=>{if(tip)tip.setMap(null);const t=document.createElement('a');t.className='q-tip';t.textContent=label+' ↗';t.href=link;t.target='_blank';t.rel='noopener';
-        tip=new k.maps.CustomOverlay({position:pos,content:t,yAnchor:1,zIndex:9});tip.setMap(map)};
-      new k.maps.CustomOverlay({map,position:pos,content:d,yAnchor:.5,zIndex:cls==='shop'?2:3});bounds.extend(pos)};
-    const path=[];
-    c.stops.forEach(([day,mid],i)=>{const p=pts[i],pos=new k.maps.LatLng(p.lat,p.lng);path.push(pos);
-      pin(pos,String(i+1),'d'+day,`${i+1}. ${p.name}${p.approx?' (대략 위치)':''}`,p.pid?'https://place.map.kakao.com/'+p.pid:`https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}`);
-      const sh=qMyShop(mid);if(sh){const sp=new k.maps.LatLng(sh.lat,sh.lng);pin(sp,'🍴','shop',`${sh.name} · ${qm(mid).title}`,mapLinks(sh).kakao)}});
-    new k.maps.Polyline({map,path,strokeWeight:3,strokeColor:'#495057',strokeOpacity:.7,strokeStyle:'shortdash'});
-    if(path.length>1)map.setBounds(bounds,40,40,40,40)}}
+/* 0.0.18 지도 공통: .q-map[data-map] 자리를 찾아 그림. course:<id> · book(본편 20장) · ch:<id>(장 화면) */
+const QCOL=['#d9480f','#1c7ed6','#2b8a3e','#7048e8'];
+const qDist=(a,b)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const qPlaceLink=p=>p.pid?'https://place.map.kakao.com/'+p.pid:`https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
+function qMapFallback(el,chs){el.classList.add('off');el.innerHTML=`카카오 지도를 불러오지 못했어요(배포 주소에서만 열려요). 랜드마크를 카카오맵에서 바로 볼 수 있어요.<ul>${chs.map(([no,ch])=>`<li><a href="https://map.kakao.com/link/search/${encodeURIComponent((QLM[ch.id]||[ch.lm])[0])}" target="_blank" rel="noopener">${no}. ${esc(ch.lm)}</a></li>`).join('')}</ul>`}
+function qMapDraw(k,el,pins,lines){
+  const map=new k.maps.Map(el,{center:new k.maps.LatLng(pins[0].lat,pins[0].lng),level:pins.length>1?6:4}),bounds=new k.maps.LatLngBounds();let tip=null;
+  pins.forEach(p=>{const pos=new k.maps.LatLng(p.lat,p.lng),d=document.createElement('div');d.className='q-pin '+p.cls;d.innerHTML=p.html;d.title=p.label;
+    d.onclick=()=>{if(tip)tip.setMap(null);const t=document.createElement('a');t.className='q-tip';t.textContent=p.label+(p.ext?' ↗':' →');t.href=p.link;if(p.ext){t.target='_blank';t.rel='noopener'}
+      tip=new k.maps.CustomOverlay({position:pos,content:t,yAnchor:1,zIndex:9});tip.setMap(map)};
+    new k.maps.CustomOverlay({map,position:pos,content:d,yAnchor:.5,zIndex:p.z||3});if(!p.nofit)bounds.extend(pos)});
+  lines.forEach(([path,color])=>{if(path.length>1)new k.maps.Polyline({map,path:path.map(p=>new k.maps.LatLng(p.lat,p.lng)),strokeWeight:3,strokeColor:color||'#495057',strokeOpacity:.7,strokeStyle:'shortdash'})});
+  if(pins.filter(p=>!p.nofit).length>1)map.setBounds(bounds,40,40,40,40);return map}
+const qShopPin=(sh,label,link,ext)=>({lat:sh.lat,lng:sh.lng,html:'🍴',cls:'shop',label,link,ext,z:2});
+async function qMapsPaint(){const els=[...document.querySelectorAll('.q-map[data-map]:not([data-done])')];if(!els.length)return;const k=await kakaoReady();
+  for(const el of els){if(el.dataset.done)continue;el.dataset.done=1;const [kind,id]=el.dataset.map.split(':');
+    if(kind==='course'){const c=qCourse(id);if(!c)continue;
+      if(!k){qMapFallback(el,c.stops.map(([d,mid],i)=>[i+1,qc(qm(mid).ch)]));continue}
+      const pts=await Promise.all(c.stops.map(([d,mid])=>qLmPos(k,qm(mid).ch)));if(!document.body.contains(el))continue;const pins=[];
+      c.stops.forEach(([day,mid],i)=>{const p=pts[i];pins.push({...p,html:String(i+1),cls:'d'+day,label:`${i+1}. ${p.name}${p.approx?' (대략 위치)':''}`,link:qPlaceLink(p),ext:1});
+        const sh=qMyShop(mid);if(sh)pins.push(qShopPin(sh,`${sh.name} · ${qm(mid).title}`,mapLinks(sh).kakao,1))});
+      qMapDraw(k,el,pins,[[pts]])}
+    else if(kind==='book'){const chs=QUEST.chapters;
+      if(!k){qMapFallback(el,chs.map(c=>[(c.act-1)*5+c.seq,c]));continue}
+      const pts=await Promise.all(chs.map(c=>qLmPos(k,c.id)));if(!document.body.contains(el))continue;const pins=[];
+      chs.forEach((c,i)=>{const p=pts[i],no=(c.act-1)*5+c.seq,conf=qChDone(c.id,true),open=qChOpen(c)||qChDone(c.id);
+        pins.push({...p,html:conf?'✓':String(no),cls:`d${c.act}${conf?' done':''}${open||conf?'':' dim'}`,label:`${no}장 ${c.title} · ${p.name}${p.approx?' (대략 위치)':''}`,link:'#quest-'+c.id,z:conf?4:3})});
+      (Q.d&&Q.d.progress||[]).filter(g=>g.s!=='revoked'&&g.post&&!g.demo).forEach(g=>{const p=findPost(g.post);if(p&&p.shop&&p.shop.lat!=null&&!pins.some(x=>x.link==='#post-'+p.id))pins.push(qShopPin(p.shop,`${p.shop.name} · 내 리뷰`,'#post-'+p.id))});
+      qMapDraw(k,el,pins,QUEST.acts.map(a=>[pts.filter((p,i)=>chs[i].act===a.n),QCOL[a.n-1]]))}
+    else if(kind==='ch'){const c=qc(id);if(!c)continue;
+      if(!k){qMapFallback(el,[[(c.act-1)*5+c.seq,c]]);continue}
+      const p=await qLmPos(k,c.id);if(!document.body.contains(el))continue;
+      const pins=[{...p,html:'📍',cls:'d'+c.act,label:p.name+(p.approx?' (대략 위치)':''),link:qPlaceLink(p),ext:1,z:4}];
+      const mine=new Set();qMissions(id).forEach(m=>{const g=qProg(m.id);if(g&&g.post&&g.s!=='revoked'&&!g.demo){const q=findPost(g.post);if(q&&q.shop&&q.shop.lat!=null&&!mine.has(q.id)){mine.add(q.id);pins.push(qShopPin(q.shop,`${q.shop.name} · 내 기록`,'#post-'+q.id))}}});
+      const seen=new Set();POSTS.filter(q=>q.shop&&q.shop.lat!=null&&!mine.has(q.id)&&(q.shop.addr||'').includes(QA)).map(q=>[q,qDist(p,q.shop)]).filter(x=>x[1]<=1500).sort((a,b)=>b[0].up-a[0].up)
+        .forEach(([q])=>{const key=q.shop.pid||q.shop.name;if(seen.size>=6||seen.has(key))return;seen.add(key);pins.push({lat:q.shop.lat,lng:q.shop.lng,html:'★',cls:'near',label:`${q.shop.name} · 리뷰 보기`,link:'#post-'+q.id,z:1})});
+      const nn=$('#qnear-'+id);if(nn)nn.textContent=seen.size?`★ 랜드마크 1.5km 안의 CIRCLE 리뷰 가게 ${seen.size}곳`:'근처 1.5km 안에 아직 CIRCLE 리뷰가 없어요. 첫 리뷰를 남겨 보세요!';
+      qMapDraw(k,el,pins,[])}}}
 /* 글쓰기: 고른 가게로 도전할 수 있는 미션 안내 (주소 조건만 미리 봄, 실제 판정은 등록 뒤 서버에서) */
 function qOpenFor(m){const c=qc(m.ch),run=qRun(),rc=run&&qCourse(run.course);
   return !qDone(m.id)&&!m.rule.agg&&!m.fin&&(qChOpen(c)||(rc&&rc.stops.some(s=>s[1]===m.id)))}
